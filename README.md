@@ -8,6 +8,7 @@ Docker recap:
 
 PHP:
   - Amazing PHP tutorial (with database connection): https://laracasts.com/series/php-for-beginners
+  - Send email verification: https://medium.com/@wwwebadvisor/implementing-user-registration-with-email-verification-in-php-c4635f3e139c
 
 PostgreSQL:
   - Connect to database: https://hasura.io/blog/top-psql-commands-and-flags-you-need-to-know-postgresql
