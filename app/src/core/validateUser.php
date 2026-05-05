@@ -1,6 +1,6 @@
 <?php
 
-function validateUser($email, $username, $password, $query) {
+function validateNewUser($email, $username, $password, $query) {
     $errors = [];
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -17,6 +17,27 @@ function validateUser($email, $username, $password, $query) {
     }
     if ($query->usernameExists($username)) {
         $errors['username'] = 'Username already taken';
+    }
+    return $errors;
+}
+
+function validateLogin($username, $password, $query) {
+    $errors = [];
+
+    if (strlen($username) < 3 || strlen($username) > 20) {
+        $errors['username'] = 'Username must be 3-20 characters';
+    }
+    if (strlen($password) < 8) {
+        $errors['password'] = 'Password must be at least 8 characters';
+    }
+    if (!$query->usernameExists($username)) {
+        $errors['username'] = 'Username not found';
+    }
+    else {
+        $user = $query->getUserByUsername($username);
+        if (!password_verify($password, $user->password)) {
+            $errors['password'] = 'Incorrect password';
+        }
     }
     return $errors;
 }

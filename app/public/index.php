@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../src/greet.php';
+session_start();
 
 $query = require __DIR__ . '/../src/core/bootstrap.php';
 

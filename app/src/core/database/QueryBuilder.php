@@ -10,12 +10,13 @@ class QueryBuilder {
     public function selectAllUsers() {
         $statement = $this->pdo->prepare("SELECT * FROM users");
         $statement->execute();
-        return $statement->fetchAll(PDO::FETCH_CLASS);
+        return $statement->fetchAll(PDO::FETCH_CLASS, 'User');
     }
 
-    public function insert($email, $username, $password) {
-        $addstatement = $this->pdo->prepare("INSERT INTO users (mail, username, password) VALUES (?, ?, ?)");
-        $addstatement->execute([$email, $username, $password]);
+    public function getUserByUsername($username) {
+        $statement = $this->pdo->prepare("SELECT * FROM users WHERE username = ?");
+        $statement->execute([$username]);
+        return $statement->fetchObject('User');
     }
 
     public function createUsersTable() {
@@ -23,8 +24,16 @@ class QueryBuilder {
             id SERIAL PRIMARY KEY,
             mail VARCHAR(255) NOT NULL UNIQUE,
             username VARCHAR(255) NOT NULL UNIQUE,
-            password VARCHAR(255) NOT NULL)");
+            password VARCHAR(255) NOT NULL,
+            verification_code VARCHAR(255) DEFAULT NULL,
+            is_verified BOOLEAN NOT NULL DEFAULT FALSE
+        )");
         $statement->execute();
+    }
+
+    public function insert($email, $username, $password, $verification_code) {
+        $addstatement = $this->pdo->prepare("INSERT INTO users (mail, username, password, verification_code) VALUES (?, ?, ?, ?)");
+        $addstatement->execute([$email, $username, $password, $verification_code]);
     }
 
     public function emailExists($email) {
