@@ -14,9 +14,18 @@ class Router {
     }
 
     public function direct($uri) {
-        if (array_key_exists($uri, $this->routes)) {
-            return $this->routes[$uri];
+        // Normalize the incoming URI by removing the query string
+        $path = parse_url($uri, PHP_URL_PATH);
+        // Trim leading/trailing slashes so route keys like '' or 'verify' match
+        $key = trim($path, '/');
+        if ($key === '') {
+            $key = '';
         }
+
+        if (array_key_exists($key, $this->routes)) {
+            return $this->routes[$key];
+        }
+
         throw new Exception('No route defined for this URI.');
     }
 }

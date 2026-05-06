@@ -12,9 +12,18 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors = validateNewUser($email, $name, $password, $query);
     if (empty($errors)) {
         $query->insert($email, $name, password_hash($password, PASSWORD_DEFAULT), $verification_code);
-        
-        // For development: log the verification link to stderr so you can copy it
         $verify_link = "http://localhost:8080/verify?code=$verification_code";
+        $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
+        $message = "Registration successful! \n\n
+        Click the link below to verify your email address:\n\n
+        $verify_link\n\n";
+
+        // In case any of our lines are larger than 70 characters, we should use wordwrap()
+        $message = wordwrap($message, 70, "\r\n");
+
+        // Send
+        mail($email, 'Verify your email', $message, $headers);
+        // For development: log the verification link to stderr so you can copy it
         error_log("Verification link for $email: $verify_link");
         
         echo "Registration successful! Check the server logs for your verification link.";
