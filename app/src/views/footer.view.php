@@ -1,3 +1,3 @@
 <footer>
-    <p>&copy; <?= date('Y') ?> Camagru. All rights reserved.</p>
+    <p class="chango-regular">&copy; <?= date('Y') ?> Camagru</p>
 </footer>

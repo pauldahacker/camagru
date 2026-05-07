@@ -3,7 +3,7 @@
     <p><?php echo "Welcome back, " . $user['username']; ?></p>
     <p><a href="/">Go to home</a></p>
 <?php else: ?>
-    <h1>Register to Camagru boss</h1>
+    <h2>Register</h2>
     <form action="/register" method="post">
         <label for="mail">Email:</label>
         <input type="email" id="mail" name="mail">
