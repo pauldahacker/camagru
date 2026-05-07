@@ -1,7 +1,9 @@
 <?php
 
-require __DIR__ . '/../core/validateUser.php';
+require_once __DIR__ . '/../core/validateUser.php';
 
+$view = __DIR__ . '/../views/login.view.php';
+$title = 'Login';
 $user = $_SESSION['user'] ?? null;
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -17,4 +19,4 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require __DIR__ . '/../views/login.view.php';
+require_once __DIR__ . '/../views/layout.php';

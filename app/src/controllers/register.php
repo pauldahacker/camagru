@@ -2,33 +2,31 @@
 
 require_once __DIR__ . '/../core/validateUser.php';
 
+$view = __DIR__ . '/../views/register.view.php';
+$title = 'Register';
 $user = $_SESSION['user'] ?? null;
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['mail'] ?? '';
     $name = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
-    $verification_code = md5(uniqid(rand(), true));
+    $verificationCode = bin2hex(random_bytes(16));
     $errors = validateNewUser($email, $name, $password, $query);
     if (empty($errors)) {
-        $query->insert($email, $name, password_hash($password, PASSWORD_DEFAULT), $verification_code);
-        $verify_link = "http://localhost:8080/verify?code=$verification_code";
+        $query->insert($email, $name, password_hash($password, PASSWORD_DEFAULT), $verificationCode);
+        $verifyLink = getenv('BASE_URL') . "/verify?code=$verificationCode";
         $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
-        $message = "Registration successful! \n\n
-        Click the link below to verify your email address:\n\n
-        $verify_link\n\n";
-
-        // In case any of our lines are larger than 70 characters, we should use wordwrap()
+        $message = "Click this link to verify your account:\n\n$verifyLink\n\n";
         $message = wordwrap($message, 70, "\r\n");
 
         // Send
-        mail($email, 'Verify your email', $message, $headers);
-        // For development: log the verification link to stderr so you can copy it
-        error_log("Verification link for $email: $verify_link");
-        
-        echo "Registration successful! Check the server logs for your verification link.";
-        exit ;
+        if (!mail($email, 'Verify your email', $message, $headers)) {
+            $errors['mail'] = 'Failed to send verification email. Try again later.';
+        } else {
+            echo "<p>An email has been sent to your inbox.</p>";
+        exit;
+        }
     }
 }
 
-require_once __DIR__ . '/../views/register.view.php';
+require_once __DIR__ . '/../views/layout.php';

@@ -1,23 +1,31 @@
 <?php
 
+$view = __DIR__ . '/../views/verify.view.php';
+$title = 'Verify Account';
 $code = $_GET['code'] ?? '';
+$user = $_SESSION['user'] ?? null;
+$error = '';
 
-if (empty($code)) {
-    echo "<h1>Invalid verification link.</h1><p><a href='/'>Home</a></p>";
-    exit;
+function verifyUser($query, $code) {
+    $error = '';
+    $verifiedUser = $query->getUserByVerificationCode($code);
+    if (!$verifiedUser) {
+        $error = 'invalid_code';
+    }
+    elseif ($verifiedUser && $verifiedUser->isVerified) {
+        $error = 'already_verified';
+    }
+    elseif (!$query->markUserVerifiedByCode($code)) {
+        $error = 'verification_failed';
+    }
+    return $error;
 }
 
-$user = $query->getUserByVerificationCode($code);
-if (!$user) {
-    echo "<h1>Invalid or expired verification code.</h1><p><a href='/'>Home</a></p>";
-    exit;
+if ($code) {
+    $error = verifyUser($query, $code);
+}
+else {
+    $error = 'no_code';
 }
 
-$ok = $query->markUserVerifiedByCode($code);
-if ($ok) {
-    echo "<h1>Account verified!</h1><p>Your account is now active. <a href='/login'>Log in</a></p>";
-} else {
-    echo "<h1>Verification failed.</h1><p><a href='/'>Home</a></p>";
-}
-
-exit;
+require_once __DIR__ . '/../views/layout.php';

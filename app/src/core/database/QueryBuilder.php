@@ -8,19 +8,25 @@ class QueryBuilder {
     }
 
     public function selectAllUsers() {
-        $statement = $this->pdo->prepare("SELECT * FROM users");
+        $statement = $this->pdo->prepare("SELECT id, mail, username, password,
+        verification_code AS \"verificationCode\",
+        is_verified AS \"isVerified\" FROM users");
         $statement->execute();
         return $statement->fetchAll(PDO::FETCH_CLASS, 'User');
     }
 
     public function getUserByUsername($username) {
-        $statement = $this->pdo->prepare("SELECT * FROM users WHERE username = ?");
+        $statement = $this->pdo->prepare("SELECT id, mail, username, password,
+        verification_code AS \"verificationCode\",
+        is_verified AS \"isVerified\" FROM users WHERE username = ?");
         $statement->execute([$username]);
         return $statement->fetchObject('User');
     }
 
     public function getUserByVerificationCode($code) {
-        $statement = $this->pdo->prepare("SELECT * FROM users WHERE verification_code = ?");
+        $statement = $this->pdo->prepare("SELECT id, mail, username, password,
+        verification_code AS \"verificationCode\",
+        is_verified AS \"isVerified\" FROM users WHERE verification_code = ?");
         $statement->execute([$code]);
         return $statement->fetchObject('User');
     }
@@ -43,9 +49,9 @@ class QueryBuilder {
         $statement->execute();
     }
 
-    public function insert($email, $username, $password, $verification_code) {
+    public function insert($email, $username, $password, $verificationCode) {
         $addstatement = $this->pdo->prepare("INSERT INTO users (mail, username, password, verification_code) VALUES (?, ?, ?, ?)");
-        $addstatement->execute([$email, $username, $password, $verification_code]);
+        $addstatement->execute([$email, $username, $password, $verificationCode]);
     }
 
     public function emailExists($email) {

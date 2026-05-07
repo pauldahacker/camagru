@@ -44,15 +44,3 @@ function validateLogin($username, $password, $query) {
     }
     return $errors;
 }
-
-function validateEmail($username, $code, $query) {
-    $errors = [];
-    $user = $query->getUserByUsername($username);
-    if (!$user) {
-        $errors['username'] = 'Username not found';
-    }
-    elseif ($user->verificationCode !== $code) {
-        $errors['code'] = 'Invalid verification code';
-    }
-    return $errors;
-}
