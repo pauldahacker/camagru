@@ -24,5 +24,4 @@
             <p>Don't have an account? <a href="/register">Register here</a></p>
         <?php endif; ?>
     </body>
-
 </html>

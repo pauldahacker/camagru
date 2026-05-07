@@ -21,7 +21,7 @@ EOF
 
 # /etc/msmtprc is a system-wide config and must be readable by php-fpm user.
 chmod 644 /etc/msmtprc
-touch /var/log/msmtp.log || true
+touch /var/log/msmtp.log || true # for debugging
 chown www-data:www-data /var/log/msmtp.log 2>/dev/null || true
 
 # Execute the container command (php-fpm)

@@ -5,7 +5,7 @@ class Router {
 
     public static function load($file) {
         $router = new static;
-        require $file;
+        require_once $file;
         return $router;
     }
  
@@ -14,14 +14,9 @@ class Router {
     }
 
     public function direct($uri) {
-        // Normalize the incoming URI by removing the query string
+        // Normalize URI by removing query string
         $path = parse_url($uri, PHP_URL_PATH);
-        // Trim leading/trailing slashes so route keys like '' or 'verify' match
         $key = trim($path, '/');
-        if ($key === '') {
-            $key = '';
-        }
-
         if (array_key_exists($key, $this->routes)) {
             return $this->routes[$key];
         }

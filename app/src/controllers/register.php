@@ -1,6 +1,6 @@
 <?php
 
-require __DIR__ . '/../core/validateUser.php';
+require_once __DIR__ . '/../core/validateUser.php';
 
 $user = $_SESSION['user'] ?? null;
 
@@ -31,4 +31,4 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require __DIR__ . '/../views/register.view.php';
+require_once __DIR__ . '/../views/register.view.php';

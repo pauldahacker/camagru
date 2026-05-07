@@ -38,7 +38,7 @@ function validateLogin($username, $password, $query) {
         if (!password_verify($password, $user->password)) {
             $errors['password'] = 'Incorrect password';
         }
-        if (!$user->is_verified) {
+        if (!$user->isVerified) {
             $errors['username'] = 'Please verify your email before logging in';
         }
     }
@@ -51,7 +51,7 @@ function validateEmail($username, $code, $query) {
     if (!$user) {
         $errors['username'] = 'Username not found';
     }
-    else if ($user->verification_code !== $code) {
+    elseif ($user->verificationCode !== $code) {
         $errors['code'] = 'Invalid verification code';
     }
     return $errors;
