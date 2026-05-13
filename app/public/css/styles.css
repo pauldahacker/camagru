@@ -86,7 +86,7 @@ header nav {
     padding: 0.7rem 1rem;
     border: 2px solid #000000;
     border-radius: 0.35rem;
-    background: linear-gradient(180deg, #6e46db 0%, #5d2b8f 100%);
+    background: #6e46db;
     color: #e6e4fa;
     font-size: 0.95rem;
     letter-spacing: 0.03em;

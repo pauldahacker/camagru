@@ -6,8 +6,6 @@
             $username = null;
             if (is_array($user ?? null)) {
                 $username = $user['username'] ?? null;
-            } elseif (is_object($user ?? null)) {
-                $username = $user->username ?? null;
             }
         ?>
 
