@@ -157,6 +157,18 @@ header nav {
     background: #000;
 }
 
+.webcam-preview {
+    width: 100%;
+    max-width: 720px;
+}
+
+.webcam-preview img {
+    display: block;
+    width: 100%;
+    border-radius: 0.5rem;
+    background: #000;
+}
+
 .form-actions { display: flex; gap: 1rem; margin-top: 0.75rem; }
 
 .nav-actions {

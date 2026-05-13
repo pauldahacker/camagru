@@ -7,12 +7,18 @@
   const backFromUpload = document.getElementById('back-from-upload');
   const backFromWebcam = document.getElementById('back-from-webcam');
   const webcamVideo = document.getElementById('webcam-video');
+  const webcamPreview = document.getElementById('webcam-preview');
+  const webcamPreviewImage = document.getElementById('webcam-preview-image');
   const captureCanvas = document.getElementById('capture-canvas');
   const captureBtn = document.getElementById('capture-btn');
+  const useBtn = document.getElementById('use-btn');
+  const retakeBtn = document.getElementById('retake-btn');
   const webcamUploadForm = document.getElementById('webcam-upload-form');
   const webcamImageInput = document.getElementById('webcam_image');
 
   let stream = null;
+  let capturedFile = null;
+  let capturedObjectUrl = null;
 
   function showFileUpload() {
     sourceChoice.style.display = 'none';
@@ -31,6 +37,33 @@
     fileSection.style.display = 'none';
     webcamSection.style.display = 'none';
     stopWebcam();
+    resetWebcamPreview();
+  }
+
+  function showCaptureState() {
+    webcamVideo.style.display = 'none';
+    webcamPreview.style.display = 'block';
+    captureBtn.style.display = 'none';
+    useBtn.style.display = 'inline-flex';
+    retakeBtn.style.display = 'inline-flex';
+  }
+
+  function showLiveState() {
+    webcamVideo.style.display = 'block';
+    webcamPreview.style.display = 'none';
+    captureBtn.style.display = 'inline-flex';
+    useBtn.style.display = 'none';
+    retakeBtn.style.display = 'none';
+  }
+
+  function resetWebcamPreview() {
+    capturedFile = null;
+    if (capturedObjectUrl) {
+      URL.revokeObjectURL(capturedObjectUrl);
+      capturedObjectUrl = null;
+    }
+    webcamPreviewImage.removeAttribute('src');
+    showLiveState();
   }
 
   async function startWebcam() {
@@ -64,13 +97,35 @@
             return;
         }
 
-        const file = new File([blob], 'webcam-capture.png', { type: 'image/png' });
-        const dataTransfer = new DataTransfer();
-        dataTransfer.items.add(file);
-        webcamImageInput.files = dataTransfer.files;
+        if (capturedObjectUrl) {
+          URL.revokeObjectURL(capturedObjectUrl);
+        }
 
-        webcamUploadForm.submit();
+        capturedFile = new File([blob], 'webcam-capture.png', { type: 'image/png' });
+        capturedObjectUrl = URL.createObjectURL(blob);
+        webcamPreviewImage.src = capturedObjectUrl;
+
+        showCaptureState();
     });
+  }
+
+  function useCapturedImage() {
+    if (!capturedFile) {
+      alert('Take a capture first.');
+      return;
+    }
+
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(capturedFile);
+    webcamImageInput.files = dataTransfer.files;
+
+    stopWebcam();
+    webcamUploadForm.submit();
+  }
+
+  function retakeCapture() {
+    resetWebcamPreview();
+    startWebcam();
   }
 
   if (chooseUpload) chooseUpload.addEventListener('click', showFileUpload);
@@ -78,6 +133,8 @@
   if (backFromUpload) backFromUpload.addEventListener('click', backToChoice);
   if (backFromWebcam) backFromWebcam.addEventListener('click', backToChoice);
   if (captureBtn) captureBtn.addEventListener('click', captureFrame);
+  if (useBtn) useBtn.addEventListener('click', useCapturedImage);
+  if (retakeBtn) retakeBtn.addEventListener('click', retakeCapture);
 
   // expose for debugging if needed
   globalThis._createUI = { showFileUpload, showWebcam, backToChoice, startWebcam, stopWebcam };

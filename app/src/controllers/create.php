@@ -4,6 +4,7 @@ $view = __DIR__ . '/../views/create.view.php';
 $title = 'Create Post';
 $user = $_SESSION['user'] ?? null;
 $errors = [];
+$posts = [];
 $uploadDir = __DIR__ . '/../../public/uploads/';
 
 if (!$user) {
