@@ -1,4 +1,4 @@
-<h1>Verify Account</h1>
+<h2>Verify Account</h2>
 <?php if ($error === 'already_verified'): ?>
     <p>Your account is already verified.</p>
 <?php elseif ($error === 'invalid_code'): ?>

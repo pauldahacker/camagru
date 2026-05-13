@@ -5,6 +5,8 @@ require_once __DIR__ . '/../core/validateUser.php';
 $view = __DIR__ . '/../views/register.view.php';
 $title = 'Register';
 $user = $_SESSION['user'] ?? null;
+$errors = [];
+$mailSent = false;
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['mail'] ?? '';
@@ -20,11 +22,10 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = wordwrap($message, 70, "\r\n");
 
         // Send
-        if (!mail($email, 'Verify your email', $message, $headers)) {
-            $errors['mail'] = 'Failed to send verification email. Try again later.';
+        if (mail($email, 'Verify Your Camagru Account', $message, $headers)) {
+            $mailSent = true;
         } else {
-            echo "<p>An email has been sent to your inbox.</p>";
-        exit;
+            $errors["mail"] = "Failed to send verification email. Please try again.";
         }
     }
 }

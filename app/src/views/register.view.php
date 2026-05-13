@@ -1,7 +1,13 @@
 <?php if ($user): ?>
-    <h1>You are already logged in!</h1>
+    <h2>You are already logged in!</h2>
     <p><?php echo "Welcome back, " . $user['username']; ?></p>
-    <p><a href="/">Go to home</a></p>
+<?php elseif ($mailSent): ?>
+    <h2>Registration Successful!</h2>
+    <p>Please check your email and click the verification link to activate your account.</p>
+<?php elseif ($errors['mail'] ?? false): ?>
+    <h2>Registration Failed</h2>
+    <p><?php echo $errors['mail']; ?></p>
+    <p><a href="/register">Try again</a></p>
 <?php else: ?>
     <h2>Register</h2>
     <form action="/register" method="post">
@@ -14,7 +20,7 @@
         <label for="password">Password:</label>
         <input type="password" id="password" name="password">
         <span style="color: red;"><?php echo $errors['password'] ?? ''; ?></span><br>
-        <button type="submit">Add to database</button>
+        <button type="submit">Register</button>
     </form>
     <p>Already have an account? <a href="/login">Login here</a></p>
 <?php endif; ?>

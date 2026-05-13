@@ -9,6 +9,10 @@
             }
         ?>
 
+        <?php if ($title !== 'Create Post'): ?>
+            <a class="create-button vast-shadow-regular" href="/create">Create Post</a>
+        <?php endif; ?>
+
         <div class="nav-actions">
             <?php if ($username): ?>
                 <span class="welcome-text">Welcome, <?= htmlspecialchars($username) ?>!</span>

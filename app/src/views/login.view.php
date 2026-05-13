@@ -1,9 +1,9 @@
 <?php if ($user): ?>
-    <h1>You are already logged in!</h1>
+    <h2>You are already logged in!</h2>
     <p><?php echo "Welcome back, " . $user['username']; ?></p>
     <p><a href="/">Go to home</a></p>
 <?php else: ?>
-    <h1>Think you have an account? Login here</h1>
+    <h2>Think you have an account? Login here</h2>
     <form action="/login" method="post">
         <label for="username">Username:</label>
         <input type="text" id="username" name="username">
