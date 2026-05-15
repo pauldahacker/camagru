@@ -15,7 +15,7 @@ class Router {
 
     public function direct($uri) {
         // Normalize URI by removing query string
-        $path = parse_url($uri, PHP_URL_PATH);
+        $path = parse_url($uri, PHP_URL_PATH) ?? '';
         $key = trim($path, '/');
         if (array_key_exists($key, $this->routes)) {
             return $this->routes[$key];

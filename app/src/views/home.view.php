@@ -4,3 +4,38 @@
 <?php else: ?>
     <h2>Welcome to Camagru!</h2>
 <?php endif; ?>
+
+<div class="posts-container">
+    <?php if (empty($posts)): ?>
+        <p>No posts yet. Be the first to create one!</p>
+    <?php else: ?>
+        <div class="posts-grid">
+            <?php foreach ($posts as $post): ?>
+                <div class="post">
+                    <img src="<?php echo htmlspecialchars($post->imagePath); ?>" alt="Post Image">
+                    <p>Posted on <?php echo date('F j, Y', strtotime($post->createdAt)); ?></p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>
+
+<?php if (!empty($totalPages) && $totalPages > 1): ?>
+    <nav class="pagination" aria-label="Posts pagination">
+        <?php if ($currentPage > 1): ?>
+            <a class="page-link" href="/?page=<?= $currentPage - 1 ?>">Previous</a>
+        <?php endif; ?>
+
+        <?php for ($page = 1; $page <= $totalPages; $page++): ?>
+            <?php if ($page === $currentPage): ?>
+                <span class="page-link current"><?= $page ?></span>
+            <?php else: ?>
+                <a class="page-link" href="/?page=<?= $page ?>"><?= $page ?></a>
+            <?php endif; ?>
+        <?php endfor; ?>
+
+        <?php if ($currentPage < $totalPages): ?>
+            <a class="page-link" href="/?page=<?= $currentPage + 1 ?>">Next</a>
+        <?php endif; ?>
+    </nav>
+<?php endif; ?>

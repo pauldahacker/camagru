@@ -2,7 +2,7 @@
   <div id="source-choice" class="source-choice">
     <h2>Choose input source</h2>
     <div class="choice-buttons">
-      <button type="button" id="choose-upload" class="big-input-button vast-shadow-regular">Upload File</button>
+      <button type="button" id="choose-upload" class="big-input-button vast-shadow-regular">Upload</button>
       <button type="button" id="choose-webcam" class="big-input-button vast-shadow-regular">Use Webcam</button>
     </div>
   </div>

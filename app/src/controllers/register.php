@@ -15,7 +15,7 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $verificationCode = bin2hex(random_bytes(16));
     $errors = validateNewUser($email, $name, $password, $query);
     if (empty($errors)) {
-        $query->insert($email, $name, password_hash($password, PASSWORD_DEFAULT), $verificationCode);
+        $query->insertUser($email, $name, password_hash($password, PASSWORD_DEFAULT), $verificationCode);
         $verifyLink = getenv('BASE_URL') . "/verify?code=$verificationCode";
         $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
         $message = "Click this link to verify your account:\n\n$verifyLink\n\n";

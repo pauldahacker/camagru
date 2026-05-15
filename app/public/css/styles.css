@@ -8,6 +8,9 @@ html, body {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     font-family: "Chango", sans-serif;
     background: linear-gradient(180deg, #b8cbcd 0%, #bbc9e0 100%);
     color: #21201f;
@@ -39,6 +42,7 @@ a {
 
 /* Page wrapper provides horizontal gutters while leaving header/footer full-bleed */
 .page-wrapper {
+    flex: 1;
     padding: 0 2rem;
 }
 
@@ -118,9 +122,10 @@ header nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 9rem;
-    min-height: 9rem;
-    padding: 1rem 1rem;
+    /* fixed square size for visual consistency */
+    width: 200px;
+    height: 200px;
+    padding: 0.6rem;
     border: 2px solid #000000;
     border-radius: 0.35rem;
     background: #6e46db;
@@ -219,6 +224,67 @@ header nav {
     margin-bottom: 1.5rem;
 }
 
+.posts-container {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.posts-grid {
+    display: inline-grid;
+    grid-template-columns: repeat(5, 220px);
+    gap: 1rem;
+    justify-content: center;
+}
+
+.post {
+    background: rgba(244, 240, 232, 0.92);
+    border: 2px solid #000000;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    box-shadow: 0 4px 0 #000000, 0 10px 18px rgba(74, 46, 22, 0.16);
+}
+
+.post img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.post p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid #000000;
+    border-radius: 0.35rem;
+    background: #6e46db;
+    color: #e6e4fa;
+    box-shadow: 0 4px 0 #000000;
+}
+
+.page-link.current {
+    background: #f4f0e8;
+    color: #21201f;
+}
+
 main {
     max-width: 1200px;
     margin: 0 auto;
@@ -229,7 +295,7 @@ footer {
     border-top: 1px solid rgba(70, 45, 20, 0.18);
     background: rgba(177, 165, 199, 0.96);
     text-align: center;
-    padding: 1rem 1.5rem;
+    padding: 2rem 1.5rem;
     color: #21201f;
 }
 
@@ -262,5 +328,16 @@ footer p {
     }
     main {
         padding: 1.25rem 0;
+    }
+
+    .posts-grid {
+        display: inline-grid;
+        grid-template-columns: repeat(2, 220px);
+    }
+
+    .big-input-button {
+        width: 140px;
+        height: 140px;
+        padding: 0.5rem;
     }
 }

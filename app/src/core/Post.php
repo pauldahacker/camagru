@@ -1,0 +1,8 @@
+<?php
+
+class Post {
+    public $id;
+    public $userId;
+    public $imagePath;
+    public $createdAt;
+}

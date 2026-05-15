@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die('Could not save uploaded file.');
     }
 
-    echo "Saved to: /uploads/" . htmlspecialchars($fileName);
+    $query->insertPost($user['id'], '/uploads/' . $fileName);
 }
 
 require_once __DIR__ . '/../views/layout.php';

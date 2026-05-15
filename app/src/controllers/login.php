@@ -9,10 +9,18 @@ $user = $_SESSION['user'] ?? null;
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
-    $errors = validateLogin($name, $password, $query);
+    $validUser = $query->getUserByUsername($name);
+    if (!$validUser) {
+        $errors['username'] = 'Username not found';
+    } else {
+        $errors = validateLogin($validUser, $password);
+    }
+    
     if (empty($errors)) {
         $_SESSION['user'] = [
-            'username' => $name,
+            'id' => $validUser->id,
+            'username' => $validUser->username,
+            'is_verified' => $validUser->isVerified,
         ];
         header('Location: /');
         exit ;
