@@ -36,6 +36,12 @@ class QueryBuilder {
         return $statement->fetchColumn() > 0;
     }
 
+    public function getUsernameByUserId($userId) {
+        $statement = $this->pdo->prepare("SELECT username FROM users WHERE id = ?");
+        $statement->execute([$userId]);
+        return $statement->fetchColumn();
+    }
+
     public function selectAllUsers() {
         $statement = $this->pdo->prepare("SELECT id, mail, username, password,
         verification_code AS \"verificationCode\",
@@ -106,6 +112,12 @@ class QueryBuilder {
         $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts WHERE user_id = ? ORDER BY created_at DESC");
         $statement->execute([$userId]);
         return $statement->fetchAll(PDO::FETCH_CLASS, 'Post');
+    }
+
+    public function getPostById($postId) {
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts WHERE id = ?");
+        $statement->execute([$postId]);
+        return $statement->fetchObject('Post');
     }
 
 }

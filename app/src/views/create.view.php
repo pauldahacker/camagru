@@ -1,19 +1,22 @@
-<div class="centered-create">
+<div class="create-and-recent">
+  <div class="centered-create">
   <div id="source-choice" class="source-choice">
     <h2>Choose input source</h2>
     <div class="choice-buttons">
       <button type="button" id="choose-upload" class="big-input-button vast-shadow-regular">Upload</button>
-      <button type="button" id="choose-webcam" class="big-input-button vast-shadow-regular">Use Webcam</button>
+      <button type="button" id="choose-webcam" class="big-input-button vast-shadow-regular">Webcam</button>
     </div>
   </div>
 
   <div id="file-upload-section" class="centered-section" style="display:none;">
-    <h3>Upload an image</h3>
+    <h2>Upload an image</h2>
+    <img id="file-preview" class="file-preview" alt="Selected file preview" style="display:none;"   >
+
     <form method="POST" action="/create" enctype="multipart/form-data">
-      <input type="file" name="image" accept="image/*" required>
+      <input id="file-input" type="file" name="image" accept="image/*" required>
       <div class="form-actions">
-        <button type="submit" class="nav-button">Upload</button>
-        <button type="button" class="nav-button" id="back-from-upload">Back</button>
+        <button type="submit" class="nav-button vast-shadow-regular">Upload</button>
+        <button type="button" class="nav-button vast-shadow-regular" id="back-from-upload">Back</button>
       </div>
     </form>
   </div>
@@ -25,32 +28,60 @@
       <img id="webcam-preview-image" alt="Captured webcam preview">
     </div>
     <canvas id="capture-canvas" style="display:none;"></canvas>
+    <canvas id="upload-canvas" style="display:none;"></canvas>
     <div class="form-actions">
-      <button type="button" class="nav-button" id="capture-btn">Capture</button>
-      <button type="button" class="nav-button" id="use-btn" style="display:none;">Use</button>
-      <button type="button" class="nav-button" id="retake-btn" style="display:none;">Retake</button>
-      <button type="button" class="nav-button" id="back-from-webcam">Back</button>
+      <button type="button" class="nav-button vast-shadow-regular" id="capture-btn">Capture</button>
+      <button type="button" class="nav-button vast-shadow-regular" id="use-btn" style="display:none;">Use</button>
+      <button type="button" class="nav-button vast-shadow-regular" id="retake-btn" style="display:none;">Retake</button>
+      <button type="button" class="nav-button vast-shadow-regular" id="back-from-webcam">Back</button>
     </div>
     <form id="webcam-upload-form" method="POST" action="/create" style="display:none;" enctype="multipart/form-data">
       <input type="file" name="webcam_image" id="webcam_image" accept="image/png,image/jpeg,image/gif">
     </form>
   </div>
-</div>
+  </div>
 
-<?php if (!empty($posts)): ?>
-<div id="Recent Posts" class="recent-posts">
+  <?php if (!empty($posts)): ?>
+  <div id="recent-posts" class="recent-posts">
   <h2>Recent Posts</h2>
   <div class="posts-grid">
     <?php foreach ($posts as $post): ?>
-      <div class="post-card">
-        <a href="/post?id=<?= $post['id'] ?>">
-          <img src="<?= htmlspecialchars($post['image_path']) ?>" alt="Post Image">
+      <div class="post">
+        <a href="/post?id=<?= htmlspecialchars($post->id) ?>">
+          <img src="<?= htmlspecialchars($post->imagePath) ?>" alt="Post Image">
         </a>
-        <p class="post-info">By <?= htmlspecialchars($post['username']) ?> on <?= date('F j, Y', strtotime($post['created_at'])) ?></p>
+        <p class="post-info"><?= date('F j, Y g:i A', strtotime($post->createdAt)) ?></p>
       </div>
     <?php endforeach; ?>
   </div>
+  </div>
+  <?php endif; ?>
+
 </div>
-<?php endif; ?>
+
+<!-- Inline fallback: basic handlers if external JS fails to load -->
+<script>
+  (function () {
+    try {
+      const chooseUpload = document.getElementById('choose-upload');
+      const chooseWebcam = document.getElementById('choose-webcam');
+      const sourceChoice = document.getElementById('source-choice');
+      const fileSection = document.getElementById('file-upload-section');
+      const webcamSection = document.getElementById('webcam-section');
+
+      if (chooseUpload) chooseUpload.addEventListener('click', function () {
+        if (sourceChoice) sourceChoice.style.display = 'none';
+        if (fileSection) fileSection.style.display = 'block';
+      });
+
+      if (chooseWebcam) chooseWebcam.addEventListener('click', function () {
+        if (sourceChoice) sourceChoice.style.display = 'none';
+        if (webcamSection) webcamSection.style.display = 'block';
+      });
+    } catch (e) {
+      console && console.error && console.error('inline fallback init error', e);
+    }
+  })();
+</script>
 
 <script src="/js/create.js"></script>

@@ -4,8 +4,8 @@ $view = __DIR__ . '/../views/create.view.php';
 $title = 'Create Post';
 $user = $_SESSION['user'] ?? null;
 $errors = [];
-$posts = [];
 $uploadDir = __DIR__ . '/../../public/uploads/';
+$imageSize = 600; // 600x600
 
 if (!$user) {
     header('Location: /login');
@@ -14,6 +14,43 @@ if (!$user) {
 
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0755, true);
+}
+
+/**
+ * Resize and crop image to a fixed square size (center-cropped).
+ * Uses PHP GD to load, scale, and save.
+ */
+function resizeAndCropImage($srcPath, $destPath, $size = 600) {
+    $info = getimagesize($srcPath);
+    if (!$info) {
+        return false;
+    }
+    
+    $srcType = $info[2];
+    if ($srcType === IMAGETYPE_JPEG) {
+        $src = imagecreatefromjpeg($srcPath);
+    } elseif ($srcType === IMAGETYPE_PNG) {
+        $src = imagecreatefrompng($srcPath);
+    } elseif ($srcType === IMAGETYPE_GIF) {
+        $src = imagecreatefromgif($srcPath);
+    } else {
+        return false;
+    }
+    
+    $srcW = imagesx($src);
+    $srcH = imagesy($src);
+    
+    // Calculate center-square crop
+    $minDim = min($srcW, $srcH);
+    $cropX = (int)(($srcW - $minDim) / 2);
+    $cropY = (int)(($srcH - $minDim) / 2);
+    
+    // Create output canvas and resize
+    $out = imagecreatetruecolor($size, $size);
+    imagecopyresampled($out, $src, 0, 0, $cropX, $cropY, $size, $size, $minDim, $minDim);
+    
+    // Save as JPEG and return
+    return imagejpeg($out, $destPath, 90);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -30,30 +67,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $tmpPath = $file['tmp_name'];
 
-    $info = getimagesize($tmpPath);
-    if ($info === false) {
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime = finfo_file($finfo, $tmpPath);
+
+    if (!is_string($mime) || !str_starts_with($mime, 'image/')) {
         die('Only image files are allowed.');
     }
 
-    $extension = match ($info[2]) {
-        IMAGETYPE_JPEG => 'jpg',
-        IMAGETYPE_PNG => 'png',
-        IMAGETYPE_GIF => 'gif',
-        default => null,
-    };
-
-    if ($extension === null) {
-        die('Unsupported image type.');
+    $info = getimagesize($tmpPath);
+    if ($info === false) {
+        die('Unsupported image format. Please upload JPG, PNG, or GIF.');
     }
 
-    $fileName = bin2hex(random_bytes(16)) . '.' . $extension;
+    // Always save as JPEG with fixed 600x600 size
+    $fileName = bin2hex(random_bytes(16)) . '.jpg';
     $destination = $uploadDir . $fileName;
 
-    if (!move_uploaded_file($tmpPath, $destination)) {
-        die('Could not save uploaded file.');
+    if (!resizeAndCropImage($tmpPath, $destination, $imageSize)) {
+        die('Could not process and save image.');
     }
 
     $query->insertPost($user['id'], '/uploads/' . $fileName);
 }
+
+$posts = $query->getPostsByUserId($user['id']);
 
 require_once __DIR__ . '/../views/layout.php';

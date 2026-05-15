@@ -107,9 +107,27 @@ header nav {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    min-height: 60vh;
-    padding: 2rem 1rem;
+    justify-content: center;
+    min-height: 0;
+    padding: 1.5rem 1rem;
+    background: #abb49f;
+    border-radius: 1rem;
+}
+
+/* Layout for the create page: main centered area plus recent posts on right */
+.create-and-recent {
+    display: flex;
+    gap: 2rem;
+    align-items: stretch;
+    justify-content: center;
+    min-height: 100%;
+    padding: 1.5rem 1rem;
+}
+
+.create-and-recent .centered-create {
+    flex: 1 1 700px; /* allow main area to take available space */
+    max-width: 760px;
+    align-self: stretch;
 }
 
 .choice-buttons {
@@ -126,11 +144,11 @@ header nav {
     width: 200px;
     height: 200px;
     padding: 0.6rem;
-    border: 2px solid #000000;
+    border: 3px solid #000000;
     border-radius: 0.35rem;
-    background: #6e46db;
-    color: #e6e4fa;
-    font-size: 0.95rem;
+    background: #f0ede9;
+    color: #000000;
+    font-size: 1.2rem;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     box-shadow: 0 4px 0 #000000, 0 10px 18px rgba(74, 46, 22, 0.16);
@@ -152,7 +170,7 @@ header nav {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
-    margin-top: 1.5rem;
+    margin-top: 0;
 }
 
 .centered-section video {
@@ -160,6 +178,13 @@ header nav {
     width: 100%;
     border-radius: 0.5rem;
     background: #000;
+}
+
+/* Canvas elements used for capture/upload should not overflow their containers */
+.centered-section canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
 .webcam-preview {
@@ -199,8 +224,8 @@ header nav {
     padding: 0.7rem 1rem;
     border: 2px solid #000000;
     border-radius: 0.35rem;
-    background: #6e46db;
-    color: #e6e4fa;
+    background: #f0ede9;
+    color: #000000;
     font-size: 0.95rem;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -224,17 +249,72 @@ header nav {
     margin-bottom: 1.5rem;
 }
 
+.file-preview {
+  width: 600px;
+  height: 600px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 0.5rem;
+  background: #000;
+}
+
 .posts-container {
     margin-top: 1.5rem;
     display: flex;
     justify-content: center;
 }
 
+/* Default posts grid used on home; we keep it global but override in recent-posts */
 .posts-grid {
     display: inline-grid;
     grid-template-columns: repeat(5, 220px);
     gap: 1rem;
     justify-content: center;
+}
+
+/* Recent posts sidebar: vertical, single-column scrollable list with up to 5 visible rows */
+.recent-posts {
+    width: 260px;
+    align-self: stretch;
+}
+
+.recent-posts .posts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 1rem;
+    max-height: calc((220px * 3) + (1rem * 2));
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+/* Ensure images inside the recent-posts boxes don't overflow the box bottom */
+.recent-posts .post {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0; /* allow children to shrink in flexbox */
+    overflow: hidden;
+}
+
+.recent-posts .post a {
+    display: block;
+    width: 100%;
+}
+
+.recent-posts .post img {
+    margin-bottom: 0; /* remove extra spacing that caused overflow */
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    display: block;
+}
+
+.recent-posts .post .post-info {
+    flex: 0 0 auto;
+    margin-top: 0.5rem;
 }
 
 .post {
@@ -283,6 +363,30 @@ header nav {
 .page-link.current {
     background: #f4f0e8;
     color: #21201f;
+}
+
+.post-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+    color: #21201f;
+}
+
+.post-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #21201f;
+}
+
+.post-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 400px);
+    margin-top: 1.5rem;
 }
 
 main {
@@ -339,5 +443,19 @@ footer p {
         width: 140px;
         height: 140px;
         padding: 0.5rem;
+    }
+
+    .create-and-recent {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .recent-posts {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .recent-posts .posts-grid {
+        max-height: calc((220px * 3) + (1rem * 2));
     }
 }

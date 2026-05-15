@@ -7,4 +7,5 @@ $router->define([
     'create' => __DIR__ . '/../src/controllers/create.php',
     'login' => __DIR__ . '/../src/controllers/login.php',
     'logout' => __DIR__ . '/../src/controllers/logout.php',
+    'post' => __DIR__ . '/../src/controllers/post.php',
 ]);

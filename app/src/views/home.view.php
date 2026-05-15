@@ -11,10 +11,10 @@
     <?php else: ?>
         <div class="posts-grid">
             <?php foreach ($posts as $post): ?>
-                <div class="post">
+                <a href="/post?id=<?= htmlspecialchars($post->id) ?>" class="post">
                     <img src="<?php echo htmlspecialchars($post->imagePath); ?>" alt="Post Image">
-                    <p>Posted on <?php echo date('F j, Y', strtotime($post->createdAt)); ?></p>
-                </div>
+                    <p>Posted by <?= htmlspecialchars($query->getUsernameByUserId($post->userId)) ?> on <?= date('F j, Y', strtotime($post->createdAt)) ?></p>
+                </a>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
@@ -23,19 +23,19 @@
 <?php if (!empty($totalPages) && $totalPages > 1): ?>
     <nav class="pagination" aria-label="Posts pagination">
         <?php if ($currentPage > 1): ?>
-            <a class="page-link" href="/?page=<?= $currentPage - 1 ?>">Previous</a>
+            <a class="page-link vast-shadow-regular" href="/?page=<?= $currentPage - 1 ?>">Previous</a>
         <?php endif; ?>
 
         <?php for ($page = 1; $page <= $totalPages; $page++): ?>
             <?php if ($page === $currentPage): ?>
-                <span class="page-link current"><?= $page ?></span>
+                <span class="page-link current vast-shadow-regular"><?= $page ?></span>
             <?php else: ?>
-                <a class="page-link" href="/?page=<?= $page ?>"><?= $page ?></a>
+                <a class="page-link vast-shadow-regular" href="/?page=<?= $page ?>"><?= $page ?></a>
             <?php endif; ?>
         <?php endfor; ?>
 
         <?php if ($currentPage < $totalPages): ?>
-            <a class="page-link" href="/?page=<?= $currentPage + 1 ?>">Next</a>
+            <a class="page-link vast-shadow-regular" href="/?page=<?= $currentPage + 1 ?>">Next</a>
         <?php endif; ?>
     </nav>
 <?php endif; ?>

@@ -6,7 +6,7 @@ $title = 'Home';
 // Pass the logged-in user to the home page, if there is one.
 $user = $_SESSION['user'] ?? null;
 
-$postsPerPage = 5;
+$postsPerPage = 10;
 $currentPage = (int) ($_GET['page'] ?? 1);
 
 if ($currentPage < 1) {
