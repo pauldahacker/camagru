@@ -13,6 +13,7 @@
     <img id="file-preview" class="file-preview" alt="Selected file preview" style="display:none;"   >
 
     <form method="POST" action="/create" enctype="multipart/form-data">
+      <label for="file-input" class="visually-hidden">Choose image to upload</label>
       <input id="file-input" type="file" name="image" accept="image/*" required>
       <div class="form-actions">
         <button type="submit" class="nav-button vast-shadow-regular">Upload</button>
@@ -48,7 +49,7 @@
     <?php foreach ($posts as $post): ?>
       <div class="post">
         <a href="/post?id=<?= htmlspecialchars($post->id) ?>">
-          <img src="<?= htmlspecialchars($post->imagePath) ?>" alt="Post Image">
+          <img src="<?= htmlspecialchars($post->imagePath) ?>" alt="Post">
         </a>
         <p class="post-info"><?= date('F j, Y g:i A', strtotime($post->createdAt)) ?></p>
       </div>

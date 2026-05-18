@@ -2,6 +2,27 @@
     box-sizing: border-box;
 }
 
+/* Accessibility helpers */
+.visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap; /* prevent line breaks */
+    border: 0; padding: 0; margin: 0;
+}
+
+/* Visible focus states for keyboard users */
+:where(.site-title, .nav-button, .page-link, .big-input-button, a.post, input[type="file"]) :focus-visible {
+    outline: 3px solid #ffd54d;
+    outline-offset: 3px;
+}
+
+/* For anchor-post focus state specifically */
+a.post:focus-visible {
+    box-shadow: 0 0 0 4px rgba(110,70,219,0.12);
+}
+
 html, body {
     margin: 0;
     min-height: 100%;
@@ -110,7 +131,7 @@ header nav {
     justify-content: center;
     min-height: 0;
     padding: 1.5rem 1rem;
-    background: #abb49f;
+    background: #b5c298;
     border-radius: 1rem;
 }
 
@@ -241,12 +262,6 @@ header nav {
 .nav-button:active {
     transform: translateY(1px);
     box-shadow: 0 2px 0 #38178c, 0 8px 14px rgba(74, 46, 22, 0.16);
-}
-
-.source-choice {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
 }
 
 .file-preview {

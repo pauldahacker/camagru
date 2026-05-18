@@ -12,7 +12,7 @@
         <div class="posts-grid">
             <?php foreach ($posts as $post): ?>
                 <a href="/post?id=<?= htmlspecialchars($post->id) ?>" class="post">
-                    <img src="<?php echo htmlspecialchars($post->imagePath); ?>" alt="Post Image">
+                    <img src="<?php echo htmlspecialchars($post->imagePath); ?>" alt="Post">
                     <p>Posted by <?= htmlspecialchars($query->getUsernameByUserId($post->userId)) ?> on <?= date('F j, Y', strtotime($post->createdAt)) ?></p>
                 </a>
             <?php endforeach; ?>
@@ -28,9 +28,9 @@
 
         <?php for ($page = 1; $page <= $totalPages; $page++): ?>
             <?php if ($page === $currentPage): ?>
-                <span class="page-link current vast-shadow-regular"><?= $page ?></span>
+                <span class="page-link current vast-shadow-regular" aria-current="page" aria-label="Current page, page <?= $page ?>"><?= $page ?></span>
             <?php else: ?>
-                <a class="page-link vast-shadow-regular" href="/?page=<?= $page ?>"><?= $page ?></a>
+                <a class="page-link vast-shadow-regular" href="/?page=<?= $page ?>" aria-label="Go to page <?= $page ?>"><?= $page ?></a>
             <?php endif; ?>
         <?php endfor; ?>
 
