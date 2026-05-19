@@ -3,6 +3,7 @@
   const chooseWebcam = document.getElementById('choose-webcam');
   const sourceChoice = document.getElementById('source-choice');
   const fileSection = document.getElementById('file-upload-section');
+  const useBtnFile = document.getElementById('use-btn-file');
   const webcamSection = document.getElementById('webcam-section');
   const backFromUpload = document.getElementById('back-from-upload');
   const backFromWebcam = document.getElementById('back-from-webcam');
@@ -10,7 +11,6 @@
   const webcamPreview = document.getElementById('webcam-preview');
   const webcamPreviewImage = document.getElementById('webcam-preview-image');
   const captureCanvas = document.getElementById('capture-canvas');
-  const uploadCanvas = document.getElementById('upload-canvas');
   const captureBtn = document.getElementById('capture-btn');
   const useBtn = document.getElementById('use-btn');
   const retakeBtn = document.getElementById('retake-btn');
@@ -18,6 +18,11 @@
   const webcamImageInput = document.getElementById('webcam_image');
   const filePreview = document.getElementById('file-preview');
   const fileInput = document.getElementById('file-input');
+  const editSection = document.getElementById('edit-section');
+  const editActions = document.getElementById('edit-actions');
+  const previewCanvas = document.getElementById('preview-canvas'); 
+  const POST_SIZE = 600;
+  const backFromEdit = document.getElementById('back-from-edit');
 
   let stream = null;
   let capturedFile = null;
@@ -50,6 +55,8 @@
     sourceChoice.style.display = 'block';
     fileSection.style.display = 'none';
     webcamSection.style.display = 'none';
+    editSection.style.display = 'none';
+    editActions.style.display = 'none';
     stopWebcam();
     resetWebcamPreview();
   }
@@ -101,24 +108,14 @@
 
   function captureFrame() {
     if (!webcamVideo.videoWidth) return alert('Camera not ready');
-    
-    const CAPTURE_SIZE = 600; // Match server-side canonical size
-    
-    // Set both canvases to fixed 600x600
-    captureCanvas.width = CAPTURE_SIZE;
-    captureCanvas.height = CAPTURE_SIZE;
-    if (uploadCanvas) {
-      uploadCanvas.width = CAPTURE_SIZE;
-      uploadCanvas.height = CAPTURE_SIZE;
-    }
+        
+    // Set canvas to fixed 600x600
+    captureCanvas.width = POST_SIZE;
+    captureCanvas.height = POST_SIZE;
     
     // Set CSS display size
-    captureCanvas.style.width = CAPTURE_SIZE + 'px';
-    captureCanvas.style.height = CAPTURE_SIZE + 'px';
-    if (uploadCanvas) {
-      uploadCanvas.style.width = CAPTURE_SIZE + 'px';
-      uploadCanvas.style.height = CAPTURE_SIZE + 'px';
-    }
+    captureCanvas.style.width = POST_SIZE + 'px';
+    captureCanvas.style.height = POST_SIZE + 'px';
     
     // Draw video onto canvas with center-crop scaling
     const ctx = captureCanvas.getContext('2d');
@@ -131,7 +128,7 @@
     ctx.drawImage(
       webcamVideo,
       cropX, cropY, minDim, minDim, // source crop
-      0, 0, CAPTURE_SIZE, CAPTURE_SIZE // destination
+      0, 0, POST_SIZE, POST_SIZE // destination
     );
     
     captureCanvas.toBlob((blob) => {
@@ -158,12 +155,14 @@
       return;
     }
 
-    const dataTransfer = new DataTransfer();
-    dataTransfer.items.add(capturedFile);
-    webcamImageInput.files = dataTransfer.files;
+    //const dataTransfer = new DataTransfer();
+    //dataTransfer.items.add(capturedFile);
+    //webcamImageInput.files = dataTransfer.files;
 
     stopWebcam();
-    webcamUploadForm.submit();
+    //webcamUploadForm.submit();
+    fillPreviewCanvas(capturedObjectUrl);
+    showEditSection();
   }
 
   function retakeCapture() {
@@ -171,14 +170,61 @@
     startWebcam();
   }
 
+  function useFileUpload() {
+    if (!fileInput.files || !fileInput.files[0]) {
+      alert('Choose a file first.');
+      return;
+    }
+    const file = fileInput.files[0];
+    showEditSection();
+    fillPreviewCanvas(URL.createObjectURL(file));
+  }
+
+  function showEditSection() {
+    sourceChoice.style.display = 'none';
+    fileSection.style.display = 'none';
+    webcamSection.style.display = 'none';
+    editSection.style.display = 'block';
+    editActions.style.display = 'block';
+  }
+
+  function fillPreviewCanvas(imageSrc) {
+    // Set canvas to fixed 600x600
+    previewCanvas.width = POST_SIZE;
+    previewCanvas.height = POST_SIZE;
+    
+    // Set CSS display size
+    previewCanvas.style.width = POST_SIZE + 'px';
+    previewCanvas.style.height = POST_SIZE + 'px';
+    const ctx = previewCanvas.getContext('2d');
+    const img = new Image();
+    img.onload = function() {
+      // center-crop the source image to a square, then draw scaled to POST_SIZE
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      if (!iw || !ih) {
+        // fallback to simple draw
+        ctx.drawImage(img, 0, 0, POST_SIZE, POST_SIZE);
+        return;
+      }
+      const minDim = Math.min(iw, ih);
+      const sx = Math.max(0, Math.floor((iw - minDim) / 2));
+      const sy = Math.max(0, Math.floor((ih - minDim) / 2));
+      ctx.clearRect(0, 0, POST_SIZE, POST_SIZE);
+      ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, POST_SIZE, POST_SIZE);
+    };
+    img.src = imageSrc;
+  }
+
   if (chooseUpload) chooseUpload.addEventListener('click', showFileUpload);
   if (chooseWebcam) chooseWebcam.addEventListener('click', showWebcam);
   if (backFromUpload) backFromUpload.addEventListener('click', backToChoice);
   if (backFromWebcam) backFromWebcam.addEventListener('click', backToChoice);
+  if (backFromEdit) backFromEdit.addEventListener('click', backToChoice);
   if (captureBtn) captureBtn.addEventListener('click', captureFrame);
   if (useBtn) useBtn.addEventListener('click', useCapturedImage);
   if (retakeBtn) retakeBtn.addEventListener('click', retakeCapture);
-
+  if (useBtnFile) useBtnFile.addEventListener('click', useFileUpload);
   if (fileInput) fileInput.addEventListener('change', handleFileLoad);
 
   // expose for debugging if needed

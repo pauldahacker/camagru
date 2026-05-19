@@ -130,7 +130,7 @@ header nav {
     align-items: center;
     justify-content: center;
     min-height: 0;
-    padding: 1.5rem 1rem;
+    padding: 2rem 2rem;
     background: #b5c298;
     border-radius: 1rem;
 }
@@ -150,6 +150,16 @@ header nav {
     max-width: 760px;
     align-self: stretch;
 }
+
+.edit-preview-container {
+    display: flex;
+    gap: 2rem;
+    align-items: stretch;
+    justify-content: center;
+    min-height: 100%;
+    padding: 1.5rem 1rem;
+}
+
 
 .choice-buttons {
     display: flex;
@@ -192,6 +202,33 @@ header nav {
     align-items: center;
     gap: 1rem;
     margin-top: 0;
+}
+
+/* Edit preview layout: place canvas and tool panel side-by-side */
+#edit-preview-container {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+#preview-canvas {
+    width: 600px;
+    height: 600px;
+    background: #000;
+    border-radius: 0.5rem;
+    display: block;
+}
+
+@media (max-width: 720px) {
+    #edit-preview-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    #preview-canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
 }
 
 .centered-section video {
