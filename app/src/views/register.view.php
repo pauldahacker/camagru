@@ -1,3 +1,4 @@
+<div class="centered-section">
 <?php if ($user): ?>
     <h2>You are already logged in!</h2>
     <p><?php echo "Welcome back, " . $user['username']; ?></p>
@@ -11,16 +12,23 @@
 <?php else: ?>
     <h2>Register</h2>
     <form action="/register" method="post">
-        <label for="mail">Email:</label>
-        <input type="email" id="mail" name="mail">
-        <span style="color: red;"><?php echo $errors['email'] ?? ''; ?></span><br>
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username">
-        <span style="color: red;"><?php echo $errors['username'] ?? ''; ?></span><br>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
-        <span style="color: red;"><?php echo $errors['password'] ?? ''; ?></span><br>
-        <button type="submit">Register</button>
+        <span class="register-error"><?php echo $errors['email'] ?? ''; ?></span>
+        <div class="register-field">
+            <label for="mail">Email:</label>
+            <input type="email" id="mail" name="mail">
+        </div>
+        <span class="register-error"><?php echo $errors['username'] ?? ''; ?></span>
+        <div class="register-field">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username">
+        </div>
+        <span class="register-error"><?php echo $errors['password'] ?? ''; ?></span>
+        <div class="register-field">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+        </div>
+        <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Submit</button>
     </form>
-    <p>Already have an account? <a href="/login">Login here</a></p>
+    <p>Already have an account? <a href="/login" class="page-link">Login here</a></p>
 <?php endif; ?>
+</div>

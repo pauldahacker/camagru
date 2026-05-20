@@ -1,8 +1,7 @@
 <?php if ($user): ?>
-    <h2><?php echo "Welcome to Camagru, " . $user['username'] . "!"; ?></h2>
-    <p>You are logged in.</p>
+    <h2 class="welcome-message"><?php echo "Welcome to Camagru, " . $user['username'] . "!"; ?></h2>
 <?php else: ?>
-    <h2>Welcome to Camagru!</h2>
+    <h2 class="welcome-message">Welcome to Camagru!</h2>
 <?php endif; ?>
 
 <div class="posts-container">

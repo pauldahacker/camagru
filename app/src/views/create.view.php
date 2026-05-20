@@ -1,7 +1,6 @@
 <div class="create-and-recent">
   <div class="centered-create">
     <div id="source-choice" class="source-choice">
-      <h2>Choose input source</h2>
       <div class="choice-buttons">
         <button type="button" id="choose-upload" class="big-input-button vast-shadow-regular">Upload</button>
         <button type="button" id="choose-webcam" class="big-input-button vast-shadow-regular">Webcam</button>
@@ -9,7 +8,6 @@
     </div>
 
     <div id="file-upload-section" class="centered-section" style="display:none;">
-      <h2>Upload an image</h2>
       <img id="file-preview" class="file-preview" alt="Selected file preview" style="display:none;"   >
         <label for="file-input" class="visually-hidden">Choose image to upload</label>
         <input id="file-input" type="file" name="image" accept="image/*" required>
@@ -20,7 +18,7 @@
     </div>
 
     <div id="webcam-section" class="centered-section" style="display:none;">
-      <h3>Capture from webcam</h3>
+      <h2 class="vast-shadow-regular" style="color: #d9e1d3;">Capture from webcam</h2>
       <video id="webcam-video" playsinline autoplay></video>
       <div id="webcam-preview" class="webcam-preview" style="display:none;">
         <img id="webcam-preview-image" alt="Captured webcam preview">
@@ -35,24 +33,35 @@
     </div>
 
     <div id="edit-section" class="centered-section" style="display:none;">
-      <h2>Edit your image</h2>
+      <h2 class="vast-shadow-regular" style="color: #d9e1d3;">Edit your image</h2>
       <div id="edit-preview-container">
         <canvas id="preview-canvas"></canvas>
-        <p>Editing tools coming soon!</p>
+        <div id="overlay-options" class="overlay-options">
+          <h3 class="vast-shadow-regular" style="color: #d9e1d3;">Choose an overlay</h3>
+          <div class="overlays-grid">
+            <?php foreach ($pngList as $key => $path): ?>
+              <button type="button" class="overlay-button" data-overlay="<?= htmlspecialchars($key) ?>">
+                <img src="<?= htmlspecialchars($path) ?>" alt="<?= htmlspecialchars($key) ?>">
+                <span class="overlay-label"><?= htmlspecialchars($key) ?></span>
+              </button>
+            <?php endforeach; ?>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="form-actions" id="edit-actions" style="display:none;">
-      <button type="submit" form="final-upload-form" class="nav-button vast-shadow-regular">Post</button>
-      <button type="button" class="nav-button vast-shadow-regular" id="back-from-edit">Back</button>
+      <div class="form-actions" id="edit-actions" style="display:none;">
+        <button type="submit" form="final-upload-form" class="nav-button vast-shadow-regular">Post</button>
+        <button type="button" class="nav-button vast-shadow-regular" id="back-from-edit">Back</button>
+      </div>
     </div>
     <form id="final-upload-form" method="POST" action="/create" enctype="multipart/form-data" style="display:none;">
       <input type="file" name="final_image" id="final_image" accept="image/png,image/jpeg,image/gif">
     </form>
   </div>
 
+
   <?php if (!empty($posts)): ?>
   <div id="recent-posts" class="recent-posts">
-    <h2>Recent Posts</h2>
+    <h2 class="vast-shadow-regular">Recent Posts</h2>
     <div class="posts-grid">
       <?php foreach ($posts as $post): ?>
         <div class="post">

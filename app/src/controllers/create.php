@@ -5,6 +5,16 @@ $title = 'Create Post';
 $user = $_SESSION['user'] ?? null;
 $errors = [];
 $uploadDir = __DIR__ . '/../../public/uploads/';
+$pngFsDir = __DIR__ . '/../../public/png/'; // Server filesystem path for overlay PNGs (for server-side compositing)
+$pngPublicDir = '/png/'; // Public URL path served by nginx
+$pngList = [
+    'alien1' => $pngPublicDir . 'alien_1.png',
+    'alien2' => $pngPublicDir . 'alien_2.png',
+    'alien3' => $pngPublicDir . 'alien_3.png',
+    'chamakh' => $pngPublicDir . 'chamakh.png',
+    'moustache' => $pngPublicDir . 'moustache.png',
+    'orange_hair' => $pngPublicDir . 'orange_hair.png',
+];
 $imageSize = 600; // 600x600
 
 if (!$user) {

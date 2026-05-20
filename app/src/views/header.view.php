@@ -15,7 +15,6 @@
 
         <div class="nav-actions">
             <?php if ($username): ?>
-                <span class="welcome-text">Welcome, <?= htmlspecialchars($username) ?>!</span>
                 <a class="nav-button vast-shadow-regular" href="/logout">Logout</a>
             <?php else: ?>
                 <a class="nav-button vast-shadow-regular" href="/register">Register</a>
