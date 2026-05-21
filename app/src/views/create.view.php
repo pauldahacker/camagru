@@ -37,7 +37,7 @@
       <div id="edit-preview-container">
         <canvas id="preview-canvas"></canvas>
         <div id="overlay-options" class="overlay-options">
-          <h3 class="vast-shadow-regular" style="color: #d9e1d3;">Choose an overlay</h3>
+          <h3 class="vast-shadow-regular" style="color: #000000;">Choose an overlay</h3>
           <div class="overlays-grid">
             <?php foreach ($pngList as $key => $path): ?>
               <button type="button" class="overlay-button" data-overlay="<?= htmlspecialchars($key) ?>">
