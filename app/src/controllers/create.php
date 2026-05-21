@@ -5,15 +5,15 @@ $title = 'Create Post';
 $user = $_SESSION['user'] ?? null;
 $errors = [];
 $uploadDir = __DIR__ . '/../../public/uploads/';
-$pngFsDir = __DIR__ . '/../../public/png/'; // Server filesystem path for overlay PNGs (for server-side compositing)
+$pngFsDir = __DIR__ . '/../../public/png/';
 $pngPublicDir = '/png/'; // Public URL path served by nginx
 $pngList = [
-    'alien1' => $pngPublicDir . 'alien_1.png',
-    'alien2' => $pngPublicDir . 'alien_2.png',
-    'alien3' => $pngPublicDir . 'alien_3.png',
-    'chamakh' => $pngPublicDir . 'chamakh.png',
-    'moustache' => $pngPublicDir . 'moustache.png',
-    'orange_hair' => $pngPublicDir . 'orange_hair.png',
+    'Hair' => $pngPublicDir . 'chamakh.png',
+    'Orange Hair' => $pngPublicDir . 'orange_hair.png',
+    'Moustache' => $pngPublicDir . 'moustache.png',
+    'Alien 1' => $pngPublicDir . 'alien_1.png',
+    'Alien 2' => $pngPublicDir . 'alien_2.png',
+    'Alien 3' => $pngPublicDir . 'alien_3.png',
 ];
 $imageSize = 600; // 600x600
 
@@ -64,10 +64,8 @@ function resizeAndCropImage($srcPath, $destPath, $size = 600) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_FILES['image'])) {
-        $file = $_FILES['image'];
-    } elseif (isset($_FILES['webcam_image'])) {
-        $file = $_FILES['webcam_image'];
+    if (isset($_FILES['final_image'])) {
+        $file = $_FILES['final_image'];
     } else {
         die('No valid file uploaded.');
     }

@@ -14,8 +14,6 @@
   const captureBtn = document.getElementById('capture-btn');
   const useBtn = document.getElementById('use-btn');
   const retakeBtn = document.getElementById('retake-btn');
-  const webcamUploadForm = document.getElementById('webcam-upload-form');
-  const webcamImageInput = document.getElementById('webcam_image');
   const filePreview = document.getElementById('file-preview');
   const fileInput = document.getElementById('file-input');
   const editSection = document.getElementById('edit-section');
@@ -23,10 +21,21 @@
   const previewCanvas = document.getElementById('preview-canvas'); 
   const POST_SIZE = 600;
   const backFromEdit = document.getElementById('back-from-edit');
+  const overlayButtons = document.querySelectorAll('.overlay-thumb');
+  const overlayMetaInput = document.getElementById('overlay_meta');
+  const finalUploadForm = document.getElementById('final-upload-form');
+  const finalImageInput = document.getElementById('final_image');
+
 
   let stream = null;
   let capturedFile = null;
   let capturedObjectUrl = null;
+  // overlay state: { name, img, x, y, scale, w, h }
+  let selectedOverlay = null;
+  let cachedBaseImage = null;
+  let baseCrop = null;
+  let dragState = null;
+  let redrawPending = false;
 
   function showFileUpload() {
     sourceChoice.style.display = 'none';
@@ -36,7 +45,7 @@
 
   function handleFileLoad(event) {
     if (!filePreview) return;
-    const file = event.target.files && event.target.files[0];
+    const file = event.target.files?.[0];
     if (!file) return;
     filePreview.style.display = 'block';
     filePreview.src = URL.createObjectURL(file);
@@ -155,12 +164,7 @@
       return;
     }
 
-    //const dataTransfer = new DataTransfer();
-    //dataTransfer.items.add(capturedFile);
-    //webcamImageInput.files = dataTransfer.files;
-
     stopWebcam();
-    //webcamUploadForm.submit();
     fillPreviewCanvas(capturedObjectUrl);
     showEditSection();
   }
@@ -171,13 +175,33 @@
   }
 
   function useFileUpload() {
-    if (!fileInput.files || !fileInput.files[0]) {
+    const file = fileInput.files?.[0];
+    if (!file) {
       alert('Choose a file first.');
       return;
     }
-    const file = fileInput.files[0];
     showEditSection();
     fillPreviewCanvas(URL.createObjectURL(file));
+  }
+
+  function setFinalImageFromCanvas(callback) {
+    if (!finalImageInput) return;
+
+    previewCanvas.toBlob((blob) => {
+      if (!blob) {
+        alert('Could not prepare the final image.');
+        return;
+      }
+
+      const finalFile = new File([blob], 'final-image.jpg', { type: 'image/jpeg' });
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(finalFile);
+      finalImageInput.files = dataTransfer.files;
+
+      if (typeof callback === 'function') {
+        callback();
+      }
+    }, 'image/jpeg', 0.9);
   }
 
   function showEditSection() {
@@ -205,16 +229,139 @@
       if (!iw || !ih) {
         // fallback to simple draw
         ctx.drawImage(img, 0, 0, POST_SIZE, POST_SIZE);
+        if (selectedOverlay) {
+          drawSelectedOverlay();
+        }
         return;
       }
       const minDim = Math.min(iw, ih);
       const sx = Math.max(0, Math.floor((iw - minDim) / 2));
       const sy = Math.max(0, Math.floor((ih - minDim) / 2));
-      ctx.clearRect(0, 0, POST_SIZE, POST_SIZE);
-      ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, POST_SIZE, POST_SIZE);
+      // cache base image and crop so we can redraw quickly during interactions
+      cachedBaseImage = img;
+      baseCrop = { sx, sy, size: minDim };
+      drawBaseAndOverlay();
     };
     img.src = imageSrc;
   }
+
+  function drawBaseAndOverlay() {
+    const ctx = previewCanvas.getContext('2d');
+    ctx.clearRect(0, 0, POST_SIZE, POST_SIZE);
+    if (cachedBaseImage && baseCrop) {
+      ctx.drawImage(cachedBaseImage, baseCrop.sx, baseCrop.sy, baseCrop.size, baseCrop.size, 0, 0, POST_SIZE, POST_SIZE);
+    }
+    if (selectedOverlay) drawSelectedOverlay();
+  }
+
+  function drawSelectedOverlay() {
+    if (!selectedOverlay?.img) return;
+    const ctx = previewCanvas.getContext('2d');
+    const targetW = POST_SIZE * selectedOverlay.scale;
+    const aspect = (selectedOverlay.img.naturalHeight || 1) / (selectedOverlay.img.naturalWidth || 1);
+    const targetH = targetW * aspect;
+    selectedOverlay.w = targetW;
+    selectedOverlay.h = targetH;
+    const dx = Math.round(selectedOverlay.x - targetW / 2);
+    const dy = Math.round(selectedOverlay.y - targetH / 2);
+    ctx.drawImage(selectedOverlay.img, dx, dy, targetW, targetH);
+  }
+
+  function handleOverlaySelection(event) {
+    const button = event.currentTarget;
+    const overlayPath = button.dataset.overlay;
+    if (!overlayPath) return;
+
+    const overlayImg = new Image();
+    overlayImg.onload = function () {
+      selectedOverlay = {
+        name: overlayPath,
+        img: overlayImg,
+        x: POST_SIZE / 2,
+        y: POST_SIZE / 2,
+        scale: 0.9,
+        w: 0,
+        h: 0,
+      };
+      updateOverlayMetaInput();
+      drawBaseAndOverlay();
+    };
+    overlayImg.src = button.querySelector('img')?.src || overlayPath;
+  }
+
+  function updateOverlayMetaInput() {
+    if (!overlayMetaInput) return;
+    const payload = selectedOverlay
+      ? { name: selectedOverlay.name, x: selectedOverlay.x, y: selectedOverlay.y, scale: selectedOverlay.scale }
+      : {};
+    overlayMetaInput.value = JSON.stringify(payload);
+  }
+
+  function scheduleRedraw() {
+    if (redrawPending) return;
+    redrawPending = true;
+    requestAnimationFrame(function () {
+      redrawPending = false;
+      drawBaseAndOverlay();
+    });
+  }
+
+  function getMousePos(event) {
+    const rect = previewCanvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left) * (previewCanvas.width / rect.width),
+      y: (event.clientY - rect.top) * (previewCanvas.height / rect.height),
+    };
+  }
+
+  function pointInsideOverlay(point) {
+    if (!selectedOverlay) return false;
+    const halfW = selectedOverlay.w / 2;
+    const halfH = selectedOverlay.h / 2;
+    return point.x >= selectedOverlay.x - halfW && point.x <= selectedOverlay.x + halfW &&
+      point.y >= selectedOverlay.y - halfH && point.y <= selectedOverlay.y + halfH;
+  }
+
+  previewCanvas.addEventListener('mousedown', function (event) {
+    if (!selectedOverlay) return;
+    const point = getMousePos(event);
+    if (!pointInsideOverlay(point)) return;
+    dragState = {
+      offsetX: selectedOverlay.x - point.x,
+      offsetY: selectedOverlay.y - point.y,
+    };
+  });
+
+  globalThis.addEventListener('mousemove', function (event) {
+    if (!dragState || !selectedOverlay) return;
+    const point = getMousePos(event);
+    selectedOverlay.x = point.x + dragState.offsetX;
+    selectedOverlay.y = point.y + dragState.offsetY;
+    updateOverlayMetaInput();
+    scheduleRedraw();
+  });
+
+  globalThis.addEventListener('mouseup', function () {
+    dragState = null;
+  });
+
+  previewCanvas.addEventListener('wheel', function (event) {
+    if (!selectedOverlay) return;
+    event.preventDefault();
+    const factor = event.deltaY > 0 ? 0.95 : 1.05;
+    selectedOverlay.scale = Math.min(3, Math.max(0.05, selectedOverlay.scale * factor));
+    updateOverlayMetaInput();
+    scheduleRedraw();
+  }, { passive: false });
+
+  if (finalUploadForm) {
+    finalUploadForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      setFinalImageFromCanvas(() => finalUploadForm.submit());
+    });
+  }
+
+
 
   if (chooseUpload) chooseUpload.addEventListener('click', showFileUpload);
   if (chooseWebcam) chooseWebcam.addEventListener('click', showWebcam);
@@ -226,7 +373,11 @@
   if (retakeBtn) retakeBtn.addEventListener('click', retakeCapture);
   if (useBtnFile) useBtnFile.addEventListener('click', useFileUpload);
   if (fileInput) fileInput.addEventListener('change', handleFileLoad);
-
+  if (overlayButtons) {
+    overlayButtons.forEach((button) => {
+      button.addEventListener('click', handleOverlaySelection);
+    });
+  }
   // expose for debugging if needed
   globalThis._createUI = { showFileUpload, showWebcam, backToChoice, startWebcam, stopWebcam };
 })();

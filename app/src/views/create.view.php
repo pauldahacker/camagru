@@ -18,7 +18,7 @@
     </div>
 
     <div id="webcam-section" class="centered-section" style="display:none;">
-      <h2 class="vast-shadow-regular" style="color: #d9e1d3;">Capture from webcam</h2>
+      <h2 class="vast-shadow-regular" style="color: #000000;">Take a picture</h2>
       <video id="webcam-video" playsinline autoplay></video>
       <div id="webcam-preview" class="webcam-preview" style="display:none;">
         <img id="webcam-preview-image" alt="Captured webcam preview">
@@ -33,16 +33,15 @@
     </div>
 
     <div id="edit-section" class="centered-section" style="display:none;">
-      <h2 class="vast-shadow-regular" style="color: #d9e1d3;">Edit your image</h2>
+      <h2 class="vast-shadow-regular" style="color: #000000;">Image Editor</h2>
       <div id="edit-preview-container">
         <canvas id="preview-canvas"></canvas>
         <div id="overlay-options" class="overlay-options">
           <h3 class="vast-shadow-regular" style="color: #000000;">Choose an overlay</h3>
           <div class="overlays-grid">
             <?php foreach ($pngList as $key => $path): ?>
-              <button type="button" class="overlay-button" data-overlay="<?= htmlspecialchars($key) ?>">
+              <button type="button" class="overlay-thumb" data-overlay="<?= htmlspecialchars($path) ?>" aria-label="Select overlay <?= htmlspecialchars($key) ?>">
                 <img src="<?= htmlspecialchars($path) ?>" alt="<?= htmlspecialchars($key) ?>">
-                <span class="overlay-label"><?= htmlspecialchars($key) ?></span>
               </button>
             <?php endforeach; ?>
           </div>
@@ -55,6 +54,7 @@
     </div>
     <form id="final-upload-form" method="POST" action="/create" enctype="multipart/form-data" style="display:none;">
       <input type="file" name="final_image" id="final_image" accept="image/png,image/jpeg,image/gif">
+      <input type="hidden" name="overlay_meta" id="overlay_meta" value="">
     </form>
   </div>
 

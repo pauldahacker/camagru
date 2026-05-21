@@ -72,7 +72,7 @@ a {
 /* Page wrapper provides horizontal gutters while leaving header/footer full-bleed */
 .page-wrapper {
     flex: 1;
-    padding: 0 2rem;
+    padding: 1rem 2rem 0;
 }
 
 header {
@@ -101,6 +101,12 @@ header nav {
     letter-spacing: 0.02em;
     color: #000000;
     text-shadow: 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .register-field {
@@ -166,7 +172,7 @@ header nav {
     justify-content: center;
     min-height: 0;
     padding: 2rem 2rem;
-    background: #3f3f3f;
+    background: #758e9c;
     border-radius: 1rem;
 }
 
@@ -441,15 +447,15 @@ header nav {
 
 /* Overlay options container */
 #overlay-options {
-    width: 200px;
     max-height: 600px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.75rem;
-    margin-left: 2rem;
-    background: linear-gradient(180deg, #b8cbcd 0%, #bbc9e0 100%);
+    background:  #a2babc;
     border-radius: 0.5rem;
-    padding: 1rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
 }
 
 /* Overlay thumbnail grid and buttons */
@@ -460,48 +466,30 @@ header nav {
     gap: 0.75rem;
     max-height: calc((100px * 5) + (0.75rem * 4));
     overflow-y: auto;
-    margin-left: 1rem;
-    margin-right: 1rem;
 }
 
-.overlay-button {
-    display: flex;
-    flex-direction: column;
+.overlay-thumb {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem;
+    justify-content: center;
+    padding: 0;
     border: 2px solid #000000;
     border-radius: 0.35rem;
-    background: rgba(244, 240, 232, 0.92);
+    background: #000000;
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    width: 120px;
+    height: 120px;
+    box-sizing: border-box;
+    overflow: visible;
 }
 
-.overlay-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 0 #000000, 0 8px 12px rgba(74, 46, 22, 0.16);
-}
-
-.overlay-button:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 0 #000000;
-}
-
-.overlay-button img {
+.overlay-thumb img {
     width: 100px;
     height: 100px;
     object-fit: contain;
-    background: #000000;
-    border-radius: 0.25rem;
     display: block;
-}
-
-.overlay-label {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: #21201f;
-    text-align: center;
-    word-break: break-word;
+    border-radius: 0.25rem;
 }
 
 .page-link {

@@ -4,7 +4,7 @@
     <p><?php echo "Welcome back, " . $user['username']; ?></p>
     <p><a href="/">Go to home</a></p>
 <?php else: ?>
-    <h2>Use your Camagru credentials to login</h2>
+    <h2>Log in with your credentials</h2>
     <form action="/login" method="post">
         <span class="register-error"><?php echo $errors['username'] ?? ''; ?></span>
         <div class="register-field">

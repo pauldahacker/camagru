@@ -1,3 +1,4 @@
+<div class="home-container">
 <?php if ($user): ?>
     <h2 class="welcome-message"><?php echo "Welcome to Camagru, " . $user['username'] . "!"; ?></h2>
 <?php else: ?>
@@ -38,3 +39,4 @@
         <?php endif; ?>
     </nav>
 <?php endif; ?>
+</div>
