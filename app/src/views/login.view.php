@@ -1,17 +1,17 @@
 <div class="centered-section">
 <?php if ($user): ?>
     <h2>You are already logged in!</h2>
-    <p><?php echo "Welcome back, " . $user['username']; ?></p>
+    <p><?php echo "Welcome back, " . htmlspecialchars($user['username']) . "!"; ?></p>
     <p><a href="/">Go to home</a></p>
 <?php else: ?>
     <h2>Log in with your credentials</h2>
     <form action="/login" method="post">
-        <span class="register-error"><?php echo $errors['username'] ?? ''; ?></span>
+        <span class="register-error"><?php echo htmlspecialchars($errors['username'] ?? ''); ?></span>
         <div class="register-field">
             <label for="username">Username:</label>
             <input type="text" id="username" name="username">
         </div>
-        <span class="register-error"><?php echo $errors['password'] ?? ''; ?></span>
+        <span class="register-error"><?php echo htmlspecialchars($errors['password'] ?? ''); ?></span>
         <div class="register-field">
             <label for="password">Password:</label>
             <input type="password" id="password" name="password">

@@ -6,8 +6,8 @@ function validateNewUser($email, $username, $password, $query) {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Invalid email format';
     }
-    if (strlen($username) < 3 || strlen($username) > 20) {
-        $errors['username'] = 'Username must be 3-20 characters';
+    if (strlen($username) < 3 || strlen($username) > 40) {
+        $errors['username'] = 'Username must be 3-40 characters';
     }
     if (strlen($password) < 8) {
         $errors['password'] = 'Password must be at least 8 characters';

@@ -1,6 +1,6 @@
 <div class="home-container">
 <?php if ($user): ?>
-    <h2 class="welcome-message"><?php echo "Welcome to Camagru, " . $user['username'] . "!"; ?></h2>
+    <h2 class="welcome-message"><?php echo "Welcome to Camagru, " . htmlspecialchars($user['username']) . "!"; ?></h2>
 <?php else: ?>
     <h2 class="welcome-message">Welcome to Camagru!</h2>
 <?php endif; ?>
