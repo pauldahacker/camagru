@@ -1,3 +1,4 @@
+<div class="centered-section">
 <h2>Verify Account</h2>
 <?php if ($error === 'already_verified'): ?>
     <p>Your account is already verified.</p>
@@ -10,3 +11,4 @@
 <?php else: ?>
     <p>Your account has been verified! You can now log in.</p>
 <?php endif; ?>
+</div>

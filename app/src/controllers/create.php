@@ -3,7 +3,7 @@
 $view = __DIR__ . '/../views/create.view.php';
 $title = 'Create Post';
 $user = $_SESSION['user'] ?? null;
-$errors = [];
+$error = null;
 $uploadDir = __DIR__ . '/../../public/uploads/';
 $pngFsDir = __DIR__ . '/../../public/png/';
 $pngPublicDir = '/png/'; // Public URL path served by nginx
@@ -45,8 +45,6 @@ function resizeAndCropImage($srcPath, $size = 600) {
     
     $srcW = imagesx($src);
     $srcH = imagesy($src);
-    
-    // Calculate center-square crop
     $minDim = min($srcW, $srcH);
     $cropX = (int)(($srcW - $minDim) / 2);
     $cropY = (int)(($srcH - $minDim) / 2);
@@ -58,63 +56,98 @@ function resizeAndCropImage($srcPath, $size = 600) {
     return $out;
 }
 
-function addOverlayToImage($base, $overlayPath) {
+function addOverlayToImage($base, $overlayMeta) {
+    // Simple: assume base is 600x600 and overlayMeta.x/y are pixel centers on that canvas
+    global $pngList;
+
+    $overlayPath = __DIR__ . '/../../public' . $pngList[$overlayMeta['name']];
+    if (!is_file($overlayPath)) {
+        return false;
+    }
+
     $overlay = imagecreatefrompng($overlayPath);
-    
-    imagesavealpha($base, true);
+    if (!$overlay) {
+        return false;
+    }
+
+    $scale = isset($overlayMeta['scale']) ? (float)$overlayMeta['scale'] : 1.0;
+    $srcW = imagesx($overlay);
+    $srcH = imagesy($overlay);
+    $dstW = max(1, (int) round($srcW * $scale));
+    $dstH = max(1, (int) round($srcH * $scale));
+
+    $cx = isset($overlayMeta['x']) ? (float)$overlayMeta['x'] : 0;
+    $cy = isset($overlayMeta['y']) ? (float)$overlayMeta['y'] : 0;
+    $dstX = (int) round($cx - ($dstW / 2));
+    $dstY = (int) round($cy - ($dstH / 2));
+
     imagesavealpha($overlay, true);
-    
-    imagecopy($base, $overlay, 0, 0, 0, 0, imagesx($overlay), imagesy($overlay));
+    imagealphablending($base, true);
+    imagesavealpha($base, true);
+
+    return imagecopyresampled($base, $overlay, $dstX, $dstY, 0, 0, $dstW, $dstH, $srcW, $srcH);
 }
 
-function composeImage($srcPath, $overlayPath, $outputPath) {
+function composeImage($srcPath, $overlayMeta, $outputPath) {
     $base = resizeAndCropImage($srcPath);
-    addOverlayToImage($base, $overlayPath);
+    if (!$base) {
+        return false;
+    }
+    addOverlayToImage($base, $overlayMeta);
     return imagejpeg($base, $outputPath, 90);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_FILES['final_image'])) {
+    $error = null;
+    if (empty($_FILES['final_image']) || $_FILES['final_image']['error'] !== UPLOAD_ERR_OK) {
+        $error = 'No file uploaded. Please choose an image to upload.';
+    }
+    else {
         $file = $_FILES['final_image'];
-    } else {
-        die('No valid file uploaded.');
+        $overlayMetaRaw = $_POST['overlay_meta'] ?? '';
+        $overlayMeta = json_decode($overlayMetaRaw, true);
+
+        if (!is_array($overlayMeta) || empty($overlayMeta['name'])) {
+            $error = 'No valid overlay selected. Please try again.';
+        }
+        else {
+            $overlayKey = $overlayMeta['name'];
+            if (!isset($pngList[$overlayKey])) {
+                $error = 'Invalid overlay selected.';
+            }
+            else {
+                $overlayPath = __DIR__ . '/../../public' . $pngList[$overlayKey];
+
+                $tmpPath = $file['tmp_name'];
+                $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                $mime = finfo_file($finfo, $tmpPath);
+
+                if (!is_string($mime) || !str_starts_with($mime, 'image/')) {
+                    $error = 'Only image files are allowed. Please upload a valid image.';
+                }
+                elseif (getimagesize($tmpPath) === false) {
+                    $error = 'Unsupported image format. Please upload JPG, PNG, or GIF.';
+                }
+                else {
+                    $fileName = bin2hex(random_bytes(16)) . '.jpg';
+                    $destination = $uploadDir . $fileName;
+                    $base = resizeAndCropImage($tmpPath);
+                    if (!$base) {
+                        $error = 'Could not process image. Please try again.';
+                    }
+                    elseif (!addOverlayToImage($base, $overlayMeta)) {
+                        $error = 'Could not apply overlay to image. Please try again.';
+                    }
+                    elseif (!imagejpeg($base, $destination, 90)) {
+                        $error = 'Could not save final image. Please try again.';
+                    }
+                    else {
+                        $query->insertPost($user['id'], '/uploads/' . $fileName);
+                    }
+                }
+            }
+        }
     }
-    if ($file['error'] !== UPLOAD_ERR_OK) {
-        die('Upload failed.');
-    }
-    $overlayMetaRaw = $_POST['overlay_meta'] ?? '';
-    $overlayMeta = json_decode($overlayMetaRaw, true);
-
-    if (!is_array($overlayMeta) || empty($overlayMeta['name'])) {
-        die('Invalid overlay metadata.');
-    }
-    $overlayPath = '/../../public' . $overlayMeta['name'];
-    $overlayMeta = $_POST['overlay_meta'];
-
-    $tmpPath = $file['tmp_name'];
-
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mime = finfo_file($finfo, $tmpPath);
-
-    if (!is_string($mime) || !str_starts_with($mime, 'image/')) {
-        die('Only image files are allowed.');
-    }
-
-    $info = getimagesize($tmpPath);
-    if ($info === false) {
-        die('Unsupported image format. Please upload JPG, PNG, or GIF.');
-    }
-
-    $fileName = bin2hex(random_bytes(16)) . '.jpg';
-    $destination = $uploadDir . $fileName;
-
-    $composedImage = composeImage($tmpPath, $overlayPath, $destination);
-    if (!$composedImage) {
-        die('Could not process and save image.');
-    }
-
-
-    $query->insertPost($user['id'], '/uploads/' . $fileName);
 }
 
 $posts = $query->getPostsByUserId($user['id']);

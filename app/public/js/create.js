@@ -275,9 +275,7 @@
         img: overlayImg,
         x: POST_SIZE / 2,
         y: POST_SIZE / 2,
-        scale: 0.9,
-        w: 0,
-        h: 0,
+        scale: 1,
       };
       updateOverlayMetaInput();
       drawBaseAndOverlay();
@@ -356,8 +354,6 @@
       setFinalImageFromCanvas(() => finalUploadForm.submit());
     });
   }
-
-
 
   if (chooseUpload) chooseUpload.addEventListener('click', showFileUpload);
   if (chooseWebcam) chooseWebcam.addEventListener('click', showWebcam);

@@ -1,6 +1,11 @@
 <div class="create-and-recent">
   <div class="centered-create">
     <div id="source-choice" class="source-choice">
+      <?php if ($error): ?>
+        <div class="error-message">
+          <p><?php echo htmlspecialchars($error); ?></p>
+        </div>
+      <?php endif; ?>
       <div class="choice-buttons">
         <button type="button" id="choose-upload" class="big-input-button vast-shadow-regular">Upload</button>
         <button type="button" id="choose-webcam" class="big-input-button vast-shadow-regular">Webcam</button>
@@ -40,7 +45,7 @@
           <h3 class="vast-shadow-regular" style="color: #000000;">Choose an overlay</h3>
           <div class="overlays-grid">
             <?php foreach ($pngList as $key => $path): ?>
-              <button type="button" class="overlay-thumb" data-overlay="<?= htmlspecialchars($path) ?>" aria-label="Select overlay <?= htmlspecialchars($key) ?>">
+              <button type="button" class="overlay-thumb" data-overlay="<?= htmlspecialchars($key) ?>" aria-label="Select overlay <?= htmlspecialchars($key) ?>">
                 <img src="<?= htmlspecialchars($path) ?>" alt="<?= htmlspecialchars($key) ?>">
               </button>
             <?php endforeach; ?>
