@@ -30,7 +30,7 @@ if (!is_dir($uploadDir)) {
  * Resize and crop image to a fixed square size (center-cropped).
  * Uses PHP GD to load, scale, and save.
  */
-function resizeAndCropImage($srcPath, $destPath, $size = 600) {
+function resizeAndCropImage($srcPath, $size = 600) {
     $info = getimagesize($srcPath);
     if (!$info) {
         return false;
@@ -58,9 +58,23 @@ function resizeAndCropImage($srcPath, $destPath, $size = 600) {
     // Create output canvas and resize
     $out = imagecreatetruecolor($size, $size);
     imagecopyresampled($out, $src, 0, 0, $cropX, $cropY, $size, $size, $minDim, $minDim);
+
+    return $out;
+}
+
+function addOverlayToImage($base, $overlayPath) {
+    $overlay = imagecreatefrompng($overlayPath);
     
-    // Save as JPEG and return
-    return imagejpeg($out, $destPath, 90);
+    imagesavealpha($base, true);
+    imagesavealpha($overlay, true);
+    
+    imagecopy($base, $overlay, 0, 0, 0, 0, imagesx($overlay), imagesy($overlay));
+}
+
+function composeImage($srcPath, $overlayPath, $outputPath) {
+    $base = resizeAndCropImage($srcPath);
+    addOverlayToImage($base, $overlayPath);
+    return imagejpeg($base, $outputPath, 90);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -72,6 +86,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($file['error'] !== UPLOAD_ERR_OK) {
         die('Upload failed.');
     }
+    $overlayMetaRaw = $_POST['overlay_meta'] ?? '';
+    $overlayMeta = json_decode($overlayMetaRaw, true);
+
+    if (!is_array($overlayMeta) || empty($overlayMeta['name'])) {
+        die('Invalid overlay metadata.');
+    }
+    $overlayPath = '/../../public' . $overlayMeta['name'];
+    $overlayMeta = $_POST['overlay_meta'];
 
     $tmpPath = $file['tmp_name'];
 
@@ -87,13 +109,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die('Unsupported image format. Please upload JPG, PNG, or GIF.');
     }
 
-    // Always save as JPEG with fixed 600x600 size
     $fileName = bin2hex(random_bytes(16)) . '.jpg';
     $destination = $uploadDir . $fileName;
 
-    if (!resizeAndCropImage($tmpPath, $destination, $imageSize)) {
+    $composedImage = composeImage($tmpPath, $overlayPath, $destination);
+    if (!$composedImage) {
         die('Could not process and save image.');
     }
+
 
     $query->insertPost($user['id'], '/uploads/' . $fileName);
 }

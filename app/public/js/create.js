@@ -36,6 +36,9 @@
   let baseCrop = null;
   let dragState = null;
   let redrawPending = false;
+  let inputFile = null;
+  let inputFileUrl = null;
+  let sourceFile = null;
 
   function showFileUpload() {
     sourceChoice.style.display = 'none';
@@ -45,10 +48,11 @@
 
   function handleFileLoad(event) {
     if (!filePreview) return;
-    const file = event.target.files?.[0];
-    if (!file) return;
+    inputFile = event.target.files?.[0];
+    if (!inputFile) return;
+    inputFileUrl = URL.createObjectURL(inputFile);
     filePreview.style.display = 'block';
-    filePreview.src = URL.createObjectURL(file);
+    filePreview.src = inputFileUrl;
     filePreview.onload = function () {
       URL.revokeObjectURL(filePreview.src);
     };
@@ -163,7 +167,7 @@
       alert('Take a capture first.');
       return;
     }
-
+    sourceFile = capturedFile;
     stopWebcam();
     fillPreviewCanvas(capturedObjectUrl);
     showEditSection();
@@ -175,33 +179,25 @@
   }
 
   function useFileUpload() {
-    const file = fileInput.files?.[0];
-    if (!file) {
+    if (!inputFile) {
       alert('Choose a file first.');
       return;
     }
+    sourceFile = inputFile;
     showEditSection();
-    fillPreviewCanvas(URL.createObjectURL(file));
+    fillPreviewCanvas(inputFileUrl);
   }
 
   function setFinalImageFromCanvas(callback) {
-    if (!finalImageInput) return;
+    if (!sourceFile || !finalImageInput) return;
 
-    previewCanvas.toBlob((blob) => {
-      if (!blob) {
-        alert('Could not prepare the final image.');
-        return;
-      }
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(sourceFile);
+    finalImageInput.files = dataTransfer.files;
 
-      const finalFile = new File([blob], 'final-image.jpg', { type: 'image/jpeg' });
-      const dataTransfer = new DataTransfer();
-      dataTransfer.items.add(finalFile);
-      finalImageInput.files = dataTransfer.files;
-
-      if (typeof callback === 'function') {
-        callback();
-      }
-    }, 'image/jpeg', 0.9);
+    if (typeof callback === 'function') {
+      callback();
+    }
   }
 
   function showEditSection() {
