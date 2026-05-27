@@ -30,7 +30,6 @@
   let stream = null;
   let capturedFile = null;
   let capturedObjectUrl = null;
-  // overlay state: { name, img, x, y, scale, w, h }
   let selectedOverlay = null;
   let cachedBaseImage = null;
   let baseCrop = null;
@@ -343,7 +342,7 @@
     if (!selectedOverlay) return;
     event.preventDefault();
     const factor = event.deltaY > 0 ? 0.95 : 1.05;
-    selectedOverlay.scale = Math.min(3, Math.max(0.05, selectedOverlay.scale * factor));
+    selectedOverlay.scale = Math.min(3, Math.max(0.1, selectedOverlay.scale * factor));
     updateOverlayMetaInput();
     scheduleRedraw();
   }, { passive: false });
