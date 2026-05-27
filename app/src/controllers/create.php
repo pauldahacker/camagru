@@ -60,17 +60,8 @@ function addOverlayToImage($base, $overlayMeta) {
     // Simple: assume base is 600x600 and overlayMeta.x/y are pixel centers on that canvas
     global $pngList;
 
-    if (empty($overlayMeta['name']) || !isset($pngList[$overlayMeta['name']])) {
-        return false;
-    }
-
     $overlayPath = __DIR__ . '/../../public' . $pngList[$overlayMeta['name']];
     if (!is_file($overlayPath)) {
-        return false;
-    }
-
-    $overlayInfo = getimagesize($overlayPath);
-    if ($overlayInfo === false || $overlayInfo[2] !== IMAGETYPE_PNG) {
         return false;
     }
 
@@ -79,23 +70,17 @@ function addOverlayToImage($base, $overlayMeta) {
         return false;
     }
 
-    $scale = 1.0;
-    if (isset($overlayMeta['scale']) && is_numeric($overlayMeta['scale'])) {
-        $scale = (float) $overlayMeta['scale'];
-    }
+    $scale = isset($overlayMeta['scale']) ? (float)$overlayMeta['scale'] : 1.0;
     if ($scale < 0.1 || $scale > 3) {
-        imagedestroy($overlay);
-        return false;
+        $scale = 1.0;
     }
     $srcW = imagesx($overlay);
     $srcH = imagesy($overlay);
-    $dstW = max(1, min(600, (int) round($srcW * $scale)));
-    $dstH = max(1, min(600, (int) round($srcH * $scale)));
+    $dstW = max(1, (int) round($srcW * $scale));
+    $dstH = max(1, (int) round($srcH * $scale));
 
-    $cx = (isset($overlayMeta['x']) && is_numeric($overlayMeta['x'])) ? (float) $overlayMeta['x'] : 300;
-    $cy = (isset($overlayMeta['y']) && is_numeric($overlayMeta['y'])) ? (float) $overlayMeta['y'] : 300;
-    $cx = max(0, min(600, $cx));
-    $cy = max(0, min(600, $cy));
+    $cx = isset($overlayMeta['x']) ? (float)$overlayMeta['x'] : 0;
+    $cy = isset($overlayMeta['y']) ? (float)$overlayMeta['y'] : 0;
     $dstX = (int) round($cx - ($dstW / 2));
     $dstY = (int) round($cy - ($dstH / 2));
 
