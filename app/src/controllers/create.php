@@ -22,10 +22,6 @@ if (!$user) {
     exit ;
 }
 
-if (!is_dir($uploadDir)) {
-    mkdir($uploadDir, 0755, true);
-}
-
 /**
  * Resize and crop image to a fixed square size (center-cropped).
  * Uses PHP GD to load, scale, and save.
