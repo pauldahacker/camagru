@@ -97,6 +97,24 @@ header nav {
     margin: 0 auto;
 }
 
+.settings-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.settings-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
 .site-title {
     font-size: clamp(2rem, 3vw, 3.25rem);
     line-height: 1;

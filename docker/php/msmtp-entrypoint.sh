@@ -26,8 +26,7 @@ chown www-data:www-data /var/log/msmtp.log 2>/dev/null || true
 
 # Create upload directories with proper permissions
 mkdir -p /var/www/html/public/uploads
-chown -R www-data:www-data /var/www/html/public
-chmod 755 /var/www/html/public
+chown -R www-data:www-data /var/www/html/public/uploads
 chmod 775 /var/www/html/public/uploads
 
 # Execute the container command (php-fpm)
