@@ -16,6 +16,7 @@
             <label for="password">Password:</label>
             <input type="password" id="password" name="password">
         </div>
+        <a href="/forgot-password" class="page-link slackey-regular" style="margin-top: 1rem; margin-right: 1rem;" type="button">Forgot Password</a>
         <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Login</button>
     </form>
     <p>Don't have an account? <a href="/register" class="page-link">Register here</a></p>

@@ -534,11 +534,18 @@ header nav {
     background: #6e46db;
     color: #e6e4fa;
     box-shadow: 0 4px 0 #000000;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+
 }
 
-.page-link.current {
-    background: #f4f0e8;
-    color: #21201f;
+.page-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #000000, 0 14px 22px rgba(74, 46, 22, 0.2);
+}
+
+.page-link:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 #38178c, 0 8px 14px rgba(74, 46, 22, 0.16);
 }
 
 .post-title {

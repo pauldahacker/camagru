@@ -8,7 +8,7 @@
 <?php elseif ($errors['mail'] ?? false): ?>
     <h2>Registration Failed</h2>
     <p><?php echo htmlspecialchars($errors['mail']); ?></p>
-    <p><a href="/register">Try again</a></p>
+    <p><a href="/register" class="page-link">Try again</a></p>
 <?php else: ?>
     <h2>Register</h2>
     <form action="/register" method="post">
