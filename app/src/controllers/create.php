@@ -2,7 +2,6 @@
 
 $view = __DIR__ . '/../views/create.view.php';
 $title = 'Create Post';
-$user = $_SESSION['user'] ?? null;
 $error = null;
 $uploadDir = __DIR__ . '/../../public/uploads/';
 $pngFsDir = __DIR__ . '/../../public/png/';

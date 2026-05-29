@@ -72,6 +72,18 @@ class QueryBuilder {
         return $statement->rowCount() > 0;
     }
 
+    public function updateVerificationCodeByEmail($email, $verificationCode) {
+        $statement = $this->pdo->prepare("UPDATE users SET verification_code = ? WHERE mail = ?");
+        $statement->execute([$verificationCode, $email]);
+        return $statement->rowCount() > 0;
+    }
+
+    public function updatePasswordByEmail($email, $password) {
+        $statement = $this->pdo->prepare("UPDATE users SET password = ? WHERE mail = ?");
+        $statement->execute([$password, $email]);
+        return $statement->rowCount() > 0;
+    }
+
     public function createPostsTable() {
         $statement = $this->pdo->prepare("CREATE TABLE IF NOT EXISTS posts (
             id SERIAL PRIMARY KEY,

@@ -3,20 +3,19 @@
 $view = __DIR__ . '/../views/verify.view.php';
 $title = 'Verify Account';
 $code = $_GET['code'] ?? '';
-$user = $_SESSION['user'] ?? null;
 $error = '';
 
 function verifyUser($query, $code) {
     $error = '';
     $verifiedUser = $query->getUserByVerificationCode($code);
     if (!$verifiedUser) {
-        $error = 'invalid_code';
+        $error = 'The verification code is invalid.';
     }
     elseif ($verifiedUser && $verifiedUser->isVerified) {
-        $error = 'already_verified';
+        $error = 'Your account is already verified.';
     }
     elseif (!$query->markUserVerifiedByCode($code)) {
-        $error = 'verification_failed';
+        $error = 'Failed to verify account. Please try again.';
     }
     return $error;
 }
@@ -25,7 +24,7 @@ if ($code) {
     $error = verifyUser($query, $code);
 }
 else {
-    $error = 'no_code';
+    $error = 'No verification code provided.';
 }
 
 require_once __DIR__ . '/../views/layout.php';

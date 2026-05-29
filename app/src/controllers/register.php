@@ -4,7 +4,6 @@ require_once __DIR__ . '/../core/validateUser.php';
 
 $view = __DIR__ . '/../views/register.view.php';
 $title = 'Register';
-$user = $_SESSION['user'] ?? null;
 $errors = [];
 $mailSent = false;
 

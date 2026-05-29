@@ -9,8 +9,8 @@ function validateNewUser($email, $username, $password, $query) {
     if (strlen($username) < 3 || strlen($username) > 40) {
         $errors['username'] = 'Username must be 3-40 characters';
     }
-    if (strlen($password) < 8) {
-        $errors['password'] = 'Password must be at least 8 characters';
+    if (strlen($password) < 8 || strlen($password) > 255) {
+        $errors['password'] = 'Password must be 8-255 characters long';
     }
     if ($query->emailExists($email)) {
         $errors['email'] = 'Email already registered';
@@ -24,8 +24,8 @@ function validateNewUser($email, $username, $password, $query) {
 function validateLogin($user, $password) {
     $errors = [];
 
-    if (strlen($password) < 8) {
-        $errors['password'] = 'Password must be at least 8 characters';
+    if (strlen($password) < 8 || strlen($password) > 255) {
+        $errors['password'] = 'Password must be 8-255 characters long';
     }
     if (!password_verify($password, $user->password)) {
         $errors['password'] = 'Incorrect password';

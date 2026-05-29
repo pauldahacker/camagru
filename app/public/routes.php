@@ -8,5 +8,6 @@ $router->define([
     'login' => __DIR__ . '/../src/controllers/login.php',
     'logout' => __DIR__ . '/../src/controllers/logout.php',
     'settings' => __DIR__ . '/../src/controllers/settings.php',
+    'recover' => __DIR__ . '/../src/controllers/recover.php',
     'post' => __DIR__ . '/../src/controllers/post.php',
 ]);

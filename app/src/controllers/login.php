@@ -4,7 +4,6 @@ require_once __DIR__ . '/../core/validateUser.php';
 
 $view = __DIR__ . '/../views/login.view.php';
 $title = 'Login';
-$user = $_SESSION['user'] ?? null;
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = $_POST['username'] ?? '';
