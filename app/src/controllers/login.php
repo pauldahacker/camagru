@@ -19,6 +19,7 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user'] = [
             'id' => $validUser->id,
             'username' => $validUser->username,
+            'mail' => $validUser->mail,
             'is_verified' => $validUser->isVerified,
         ];
         header('Location: /');

@@ -2,7 +2,6 @@
 <?php if ($user): ?>
     <h2>You are already logged in!</h2>
     <p><?php echo "Welcome back, " . htmlspecialchars($user['username']) . "!"; ?></p>
-    <p><a href="/">Go to home</a></p>
 <?php else: ?>
     <h2>Log in with your credentials</h2>
     <form action="/login" method="post">

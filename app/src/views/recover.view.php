@@ -26,7 +26,9 @@
                 <span class="register-error"><?php echo htmlspecialchars($errors['email'] ?? ''); ?></span>
                 <div class="register-field">
                     <label for="mail">Email:</label>
-                    <input type="email" id="mail" name="mail" required>
+                    <input type="email" id="mail" name="mail" value="<?php echo htmlspecialchars($user['mail'] ?? ''); ?>"
+                        <?php echo isset($user['mail']) ? 'disabled' : 'required'; ?>
+                    >
                 </div>
                 <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Submit</button>
             </form>

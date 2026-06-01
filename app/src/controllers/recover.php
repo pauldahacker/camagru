@@ -7,8 +7,8 @@ $mailSent = false;
 $code = $_GET['code'] ?? '';
 $passwordReset = false;
 
-if ($user) {
-    $errors['invalid_user'] = 'You must be a logged out and verified user to access this page.';
+if ($user && !$user['is_verified']) {
+    $errors['invalid_user'] = 'You must be a verified user to access this page.';
 }
 
 elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
