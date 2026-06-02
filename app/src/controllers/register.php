@@ -17,7 +17,7 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $verifyLink = getenv('BASE_URL') . "/verify?code=$verificationCode";
         $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
         $message = "Click this link to verify your account:\n\n$verifyLink\n\n";
-        $message = wordwrap($message, 70, "\r\n");
+        $message = wordwrap($message, 100, "\r\n");
 
         // Send
         if (mail($email, 'Verify Your Camagru Account', $message, $headers)) {

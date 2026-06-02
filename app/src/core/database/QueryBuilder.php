@@ -72,16 +72,46 @@ class QueryBuilder {
         return $statement->rowCount() > 0;
     }
 
+    public function markUserUnverifiedById($id) {
+        $statement = $this->pdo->prepare("UPDATE users SET is_verified = FALSE, verification_code = NULL WHERE id = ?");
+        $statement->execute([$id]);
+        return $statement->rowCount() > 0;
+    }
+
+    public function updateVerificationCodeById($id, $verificationCode) {
+        $statement = $this->pdo->prepare("UPDATE users SET verification_code = ? WHERE id = ?");
+        $statement->execute([$verificationCode, $id]);
+        return $statement->rowCount() > 0;
+    }
+
     public function updateVerificationCodeByEmail($email, $verificationCode) {
         $statement = $this->pdo->prepare("UPDATE users SET verification_code = ? WHERE mail = ?");
         $statement->execute([$verificationCode, $email]);
         return $statement->rowCount() > 0;
     }
 
-    public function updatePasswordByEmail($email, $password) {
-        $statement = $this->pdo->prepare("UPDATE users SET password = ? WHERE mail = ?");
-        $statement->execute([$password, $email]);
+    public function updatePasswordById($id, $password) {
+        $statement = $this->pdo->prepare("UPDATE users SET password = ? WHERE id = ?");
+        $statement->execute([$password, $id]);
         return $statement->rowCount() > 0;
+    }
+
+    public function updateUsernameById($id, $username) {
+        $statement = $this->pdo->prepare("UPDATE users SET username = ? WHERE id = ?");
+        $statement->execute([$username, $id]);
+        return $statement->rowCount() > 0;
+    }
+
+    public function updateEmailById($id, $email) {
+        $statement = $this->pdo->prepare("UPDATE users SET mail = ? WHERE id = ?");
+        $statement->execute([$email, $id]);
+        return $statement->rowCount() > 0;
+    }
+
+    public function getUserById($id) {
+        $statement = $this->pdo->prepare("SELECT id, mail, username, password, verification_code AS \"verificationCode\", is_verified AS \"isVerified\" FROM users WHERE id = ?");
+        $statement->execute([$id]);
+        return $statement->fetchObject('User');
     }
 
     public function createPostsTable() {

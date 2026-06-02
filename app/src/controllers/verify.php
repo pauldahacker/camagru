@@ -1,7 +1,7 @@
 <?php
 
 $view = __DIR__ . '/../views/verify.view.php';
-$title = 'Verify Account';
+$title = 'Verify Email';
 $code = $_GET['code'] ?? '';
 $error = '';
 
@@ -12,10 +12,10 @@ function verifyUser($query, $code) {
         $error = 'The verification code is invalid.';
     }
     elseif ($verifiedUser && $verifiedUser->isVerified) {
-        $error = 'Your account is already verified.';
+        $error = 'Your email is already verified.';
     }
     elseif (!$query->markUserVerifiedByCode($code)) {
-        $error = 'Failed to verify account. Please try again.';
+        $error = 'Failed to verify email. Please try again.';
     }
     return $error;
 }

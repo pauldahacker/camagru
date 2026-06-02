@@ -22,10 +22,10 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$verifiedUser) {
                 $errors['invalid_code'] = 'The verification code is invalid or has already been used.';
             } else {
-                if (!$query->updatePasswordByEmail($verifiedUser->mail, password_hash($newPassword, PASSWORD_DEFAULT))) {
+                if (!$query->updatePasswordById($verifiedUser->id, password_hash($newPassword, PASSWORD_DEFAULT))) {
                     $errors['password_update'] = 'Failed to reset password. Please try again.';
                 } else {
-                    $query->updateVerificationCodeByEmail($verifiedUser->mail, null);
+                    $query->updateVerificationCodeById($verifiedUser->id, null);
                     $passwordReset = true;
                 }
             }
@@ -33,7 +33,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     else {
         $verificationCode = bin2hex(random_bytes(16));
-        $email = $_POST['mail'] ?? '';
+        $email = $user['mail'] ?? ($_POST['mail'] ?? '');
         if ($query->updateVerificationCodeByEmail($email, $verificationCode)) {
             $verifyLink = getenv('BASE_URL') . "/recover?code=$verificationCode";
             $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
@@ -43,7 +43,6 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Send
             if (mail($email, 'Reset Your Camagru Password', $message, $headers)) {
                 $mailSent = true;
-                // Do NOT persist the hashed password here; user will set it when they follow the link
             } else {
                 $errors['email'] = "Failed to send verification email. Please try again.";
             }

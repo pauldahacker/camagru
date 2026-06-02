@@ -1,12 +1,9 @@
 <div class="centered-section">
     <h2>Recover Password</h2>
-    <?php if ($errors['invalid_user'] ?? false): ?>
-        <p><?php echo htmlspecialchars($errors['invalid_user']); ?></p>
-    <?php elseif ($errors['invalid_code'] ?? false): ?>
-        <p><?php echo htmlspecialchars($errors['invalid_code']); ?></p>
-    <?php elseif ($errors['password_update'] ?? false): ?>
-        <p><?php echo htmlspecialchars($errors['password_update']); ?></p>
-    <?php elseif ($mailSent): ?>
+    <span class="register-error"><?php echo htmlspecialchars($errors['invalid_user'] ?? ''); ?></span>
+    <span class="register-error"><?php echo htmlspecialchars($errors['invalid_code'] ?? ''); ?></span>
+    <span class="register-error"><?php echo htmlspecialchars($errors['password_update'] ?? ''); ?></span>
+    <?php if ($mailSent): ?>
         <p>A password reset link has been sent to your email. Please check your inbox.</p>
     <?php elseif ($passwordReset): ?>
         <p>Your password has been reset! You can now log in with your new password.</p>

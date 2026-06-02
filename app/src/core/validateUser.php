@@ -9,7 +9,7 @@ function validateNewUser($email, $username, $password, $query) {
     if (strlen($username) < 3 || strlen($username) > 40) {
         $errors['username'] = 'Username must be 3-40 characters';
     }
-    if (strlen($password) < 8 || strlen($password) > 255) {
+    if ($password && (strlen($password) < 8 || strlen($password) > 255)) {
         $errors['password'] = 'Password must be 8-255 characters long';
     }
     if ($query->emailExists($email)) {

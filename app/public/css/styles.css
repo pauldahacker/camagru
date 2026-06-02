@@ -115,6 +115,20 @@ header nav {
     display: block;
 }
 
+.field-with-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.edit-toggle img {
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+    display: block;
+}
+
 .site-title {
     font-size: clamp(2rem, 3vw, 3.25rem);
     line-height: 1;
@@ -521,6 +535,23 @@ header nav {
     border-radius: 0.35rem;
     padding: 0.75rem;
     margin-bottom: 1rem;
+}
+
+.change-password {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid #000000;
+    border-radius: 0.35rem;
+    background: #000000;
+    color: #efefef;
+}
+
+.change-password:hover {
+    background: #2b2b2b;
+
 }
 
 .page-link {

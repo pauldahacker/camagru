@@ -1,14 +1,27 @@
 <div class="centered-section">
     <h2>Settings</h2>
-    <?php if ($error): ?>
-        <p><?php echo htmlspecialchars($error); ?></p>
+    <?php if (!empty($errors['not_logged_in'])): ?>
+        <p><?php echo htmlspecialchars($errors['not_logged_in']); ?></p>
     <?php else: ?>
-        <form action="/settings" method="post">
+        <form action="/settings" method="post" id="settings-form">
             <p>Your username:</p>
-            <input type="text" value="<?php echo htmlspecialchars($user['username']); ?>" disabled>
+            <div class="field-with-action">
+                <input type="text" name="username" value="<?php echo htmlspecialchars($user['username']); ?>" disabled>
+                <button type="button" class="edit-toggle" data-target="username"><img src="/png/edit.png" alt="Edit username"></button>
+            </div>
+
             <p>Your email:</p>
-            <input type="email" value="<?php echo htmlspecialchars($user['mail']); ?>" disabled>
-            <p>To change your password, please use the <a href="/recover" class="btn">Recover Password</a> link.</p>
+            <div class="field-with-action">
+                <input type="email" name="mail" value="<?php echo htmlspecialchars($user['mail']); ?>" disabled>
+                <button type="button" class="edit-toggle" data-target="mail"><img src="/png/edit.png" alt="Edit email"></button>
+            </div>
+
+            <div style="margin-top:1rem;">
+                <button class="page-link slackey-regular" type="submit">Save changes</button>
+            </div>
+
+            <a href="/recover" class="change-password slackey-regular" style="margin-top: 2rem;">I want to change my password</a>
         </form>
+        <script src="/js/settings.js"></script>
     <?php endif; ?>
 </div>
