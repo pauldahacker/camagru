@@ -4,7 +4,7 @@ $view = __DIR__ . '/../views/recover.view.php';
 $title = 'Recover Password';
 $errors = [];
 $mailSent = false;
-$code = $_GET['code'] ?? '';
+$code = $_GET['code'] ?? ($_POST['code'] ?? '');
 $passwordReset = false;
 
 if ($user && !$user['is_verified']) {

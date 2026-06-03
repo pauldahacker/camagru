@@ -1,16 +1,18 @@
 <div class="centered-section">
     <h2>Settings</h2>
     <?php if (!empty($errors['not_logged_in'])): ?>
-        <p><?php echo htmlspecialchars($errors['not_logged_in']); ?></p>
+        <p class="regular-error"><?php echo htmlspecialchars($errors['not_logged_in']); ?></p>
     <?php else: ?>
         <form action="/settings" method="post" id="settings-form">
             <p>Your username:</p>
+            <span class="regular-error"><?php echo htmlspecialchars($errors['username'] ?? ''); ?></span>
             <div class="field-with-action">
                 <input type="text" name="username" value="<?php echo htmlspecialchars($user['username']); ?>" disabled>
                 <button type="button" class="edit-toggle" data-target="username"><img src="/png/edit.png" alt="Edit username"></button>
             </div>
 
             <p>Your email:</p>
+            <span class="regular-error"><?php echo htmlspecialchars($errors['mail'] ?? ''); ?></span>
             <div class="field-with-action">
                 <input type="email" name="mail" value="<?php echo htmlspecialchars($user['mail']); ?>" disabled>
                 <button type="button" class="edit-toggle" data-target="mail"><img src="/png/edit.png" alt="Edit email"></button>

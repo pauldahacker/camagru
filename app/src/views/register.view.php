@@ -7,7 +7,7 @@
     <p>Please check your email and click the verification link to activate your account.</p>
 <?php elseif ($errors['mail'] ?? false): ?>
     <h2>Registration Failed</h2>
-    <p><?php echo htmlspecialchars($errors['mail']); ?></p>
+    <p class="regular-error"><?php echo htmlspecialchars($errors['mail']); ?></p>
     <p><a href="/register" class="page-link">Try again</a></p>
 <?php else: ?>
     <h2>Register</h2>

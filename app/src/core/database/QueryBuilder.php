@@ -73,7 +73,7 @@ class QueryBuilder {
     }
 
     public function markUserUnverifiedById($id) {
-        $statement = $this->pdo->prepare("UPDATE users SET is_verified = FALSE, verification_code = NULL WHERE id = ?");
+        $statement = $this->pdo->prepare("UPDATE users SET is_verified = FALSE WHERE id = ?");
         $statement->execute([$id]);
         return $statement->rowCount() > 0;
     }

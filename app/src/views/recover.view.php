@@ -1,8 +1,8 @@
 <div class="centered-section">
     <h2>Recover Password</h2>
-    <span class="register-error"><?php echo htmlspecialchars($errors['invalid_user'] ?? ''); ?></span>
-    <span class="register-error"><?php echo htmlspecialchars($errors['invalid_code'] ?? ''); ?></span>
-    <span class="register-error"><?php echo htmlspecialchars($errors['password_update'] ?? ''); ?></span>
+    <span class="regular-error"><?php echo htmlspecialchars($errors['invalid_user'] ?? ''); ?></span>
+    <span class="regular-error"><?php echo htmlspecialchars($errors['invalid_code'] ?? ''); ?></span>
+    <span class="regular-error"><?php echo htmlspecialchars($errors['password_update'] ?? ''); ?></span>
     <?php if ($mailSent): ?>
         <p>A password reset link has been sent to your email. Please check your inbox.</p>
     <?php elseif ($passwordReset): ?>

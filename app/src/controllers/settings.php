@@ -23,9 +23,18 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!isset($errors['username']) && !isset($errors['no_changes'])) {
         $updated = $query->updateUsernameById($userId, $newUsername);
-        $user['username'] = $newUsername;
+        $freshUser = $query->getUserById($userId);
+        if ($freshUser) {
+            $_SESSION['user'] = [
+                'id' => $freshUser->id,
+                'username' => $freshUser->username,
+                'mail' => $freshUser->mail,
+                'is_verified' => $freshUser->isVerified,
+            ];
+            $user = $_SESSION['user'];
+        }
     }
-        if (!isset($errors['email']) && !isset($errors['no_changes'])) {
+    if (!isset($errors['email']) && !isset($errors['no_changes'])) {
         $verificationCode = bin2hex(random_bytes(16));
         $verifyLink = getenv('BASE_URL') . "/verify?code=$verificationCode";
         $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
@@ -37,7 +46,9 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $query->updateVerificationCodeById($userId, $verificationCode);
             $query->markUserUnverifiedById($userId);
             $updated = $query->updateEmailById($userId, $newEmail) || $updated;
-            $user['mail'] = $newEmail;
+            session_destroy();
+            header('Location: /login');
+            exit ;
         } else {
             $errors['email'] = "Failed to send verification email. Please try again.";
         }
