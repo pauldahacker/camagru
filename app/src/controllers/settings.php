@@ -11,17 +11,32 @@ if (!$user) {
     $errors['not_logged_in'] = 'You must be logged in to access this page.';
 }
 
-// Handle profile updates
 elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $newUsername = trim($_POST['username'] ?? '');
     $newEmail = trim($_POST['mail'] ?? '');
     $userId = $user['id'];
     $updated = false;
-    $errors = validateNewUser($newEmail, $newUsername, null, $query);
-    if ($newUsername === '' && $newEmail === '') {
+    if (($newUsername === '' || $newUsername === $user['username']) && ($newEmail === '' || $newEmail === $user['mail'])) {
         $errors['no_changes'] = 'Please enter a new username or email to update your profile.';
     }
-    if (!isset($errors['username']) && !isset($errors['no_changes'])) {
+    else {
+        if ($newUsername !== '' && $newUsername !== $user['username']) {
+            if (strlen($newUsername) < 3 || strlen($newUsername) > 40) {
+                $errors['username'] = 'Username must be 3-40 characters';
+            } elseif ($query->usernameExists($newUsername)) {
+                $errors['username'] = 'Username already taken';
+            }
+        }
+
+        if ($newEmail !== '' && $newEmail !== $user['mail']) {
+            if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
+                $errors['mail'] = 'Invalid email format';
+            } elseif ($query->emailExists($newEmail)) {
+                $errors['mail'] = 'Email already registered';
+            }
+        }
+    }
+    if (!isset($errors['username']) && !isset($errors['no_changes']) && $newUsername !== '' && $newUsername !== $user['username']) {
         $updated = $query->updateUsernameById($userId, $newUsername);
         $freshUser = $query->getUserById($userId);
         if ($freshUser) {
@@ -34,7 +49,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user = $_SESSION['user'];
         }
     }
-    if (!isset($errors['email']) && !isset($errors['no_changes'])) {
+    if (!isset($errors['mail']) && !isset($errors['no_changes']) && $newEmail !== '' && $newEmail !== $user['mail']) {
         $verificationCode = bin2hex(random_bytes(16));
         $verifyLink = getenv('BASE_URL') . "/verify?code=$verificationCode";
         $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
@@ -50,7 +65,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: /login');
             exit ;
         } else {
-            $errors['email'] = "Failed to send verification email. Please try again.";
+            $errors['mail'] = "Failed to send verification email. Please try again.";
         }
     }
 }

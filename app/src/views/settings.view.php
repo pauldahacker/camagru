@@ -3,7 +3,8 @@
     <?php if (!empty($errors['not_logged_in'])): ?>
         <p class="regular-error"><?php echo htmlspecialchars($errors['not_logged_in']); ?></p>
     <?php else: ?>
-        <form action="/settings" method="post" id="settings-form">
+        <span class="regular-error"><?php echo htmlspecialchars($errors['no_changes'] ?? ''); ?></span>
+            <form action="/settings" method="post" id="settings-form">
             <p>Your username:</p>
             <span class="regular-error"><?php echo htmlspecialchars($errors['username'] ?? ''); ?></span>
             <div class="field-with-action">
