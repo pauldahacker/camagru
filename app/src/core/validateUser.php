@@ -1,6 +1,6 @@
 <?php
 
-function validateNewUser($email, $username, $password, $query) {
+function validateNewUser($email, $username, $password, $userQuery) {
     $errors = [];
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -12,26 +12,11 @@ function validateNewUser($email, $username, $password, $query) {
     if ($password && (strlen($password) < 8 || strlen($password) > 255)) {
         $errors['password'] = 'Password must be 8-255 characters long';
     }
-    if ($query->emailExists($email)) {
+    if ($userQuery->emailExists($email)) {
         $errors['email'] = 'Email already registered';
     }
-    if ($query->usernameExists($username)) {
+    if ($userQuery->usernameExists($username)) {
         $errors['username'] = 'Username already taken';
-    }
-    return $errors;
-}
-
-function validateLogin($user, $password) {
-    $errors = [];
-
-    if (strlen($password) < 8 || strlen($password) > 255) {
-        $errors['password'] = 'Password must be 8-255 characters long';
-    }
-    if (!password_verify($password, $user->password)) {
-        $errors['password'] = 'Incorrect password';
-    }
-    if (!$user->isVerified) {
-        $errors['username'] = 'Please verify your email before logging in';
     }
     return $errors;
 }

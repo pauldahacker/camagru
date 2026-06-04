@@ -3,12 +3,16 @@
 require_once __DIR__ . '/../core/database/Connection.php';
 require_once __DIR__ . '/../core/User.php';
 require_once __DIR__ . '/../core/Post.php';
-require_once __DIR__ . '/../core/database/QueryBuilder.php';
+require_once __DIR__ . '/../core/database/UserQueryBuilder.php';
+require_once __DIR__ . '/../core/database/PostQueryBuilder.php';
 require_once __DIR__ . '/../core/Router.php';
 
-$query = new QueryBuilder(Connection::make());
-$query->createUsersTable();
-$query->createPostsTable();
+$pdo = Connection::make();
+$userQuery = new UserQueryBuilder($pdo);
+$postQuery = new PostQueryBuilder($pdo);
 
-return $query;
+$userQuery->createUsersTable();
+$postQuery->createPostsTable();
+
+return null;
 

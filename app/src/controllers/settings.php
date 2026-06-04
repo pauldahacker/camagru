@@ -23,7 +23,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($newUsername !== '' && $newUsername !== $user['username']) {
             if (strlen($newUsername) < 3 || strlen($newUsername) > 40) {
                 $errors['username'] = 'Username must be 3-40 characters';
-            } elseif ($query->usernameExists($newUsername)) {
+            } elseif ($userQuery->usernameExists($newUsername)) {
                 $errors['username'] = 'Username already taken';
             }
         }
@@ -31,14 +31,14 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($newEmail !== '' && $newEmail !== $user['mail']) {
             if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
                 $errors['mail'] = 'Invalid email format';
-            } elseif ($query->emailExists($newEmail)) {
+            } elseif ($userQuery->emailExists($newEmail)) {
                 $errors['mail'] = 'Email already registered';
             }
         }
     }
     if (!isset($errors['username']) && !isset($errors['no_changes']) && $newUsername !== '' && $newUsername !== $user['username']) {
-        $updated = $query->updateUsernameById($userId, $newUsername);
-        $freshUser = $query->getUserById($userId);
+        $updated = $userQuery->updateUsernameById($userId, $newUsername);
+        $freshUser = $userQuery->getUserById($userId);
         if ($freshUser) {
             $_SESSION['user'] = [
                 'id' => $freshUser->id,
@@ -58,9 +58,9 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (mail($newEmail, 'Verify Your New Email', $message, $headers)) {
             $mailSent = true;
-            $query->updateVerificationCodeById($userId, $verificationCode);
-            $query->markUserUnverifiedById($userId);
-            $updated = $query->updateEmailById($userId, $newEmail) || $updated;
+            $userQuery->updateVerificationCodeById($userId, $verificationCode);
+            $userQuery->markUserUnverifiedById($userId);
+            $updated = $userQuery->updateEmailById($userId, $newEmail) || $updated;
             session_destroy();
             header('Location: /login');
             exit ;

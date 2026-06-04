@@ -144,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $error = 'Could not save final image. Please try again.';
                     }
                     else {
-                        $query->insertPost($user['id'], '/uploads/' . $fileName);
+                        $postQuery->insertPost($user['id'], '/uploads/' . $fileName);
                     }
                 }
             }
@@ -152,6 +152,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$posts = $query->getPostsByUserId($user['id']);
+$posts = $postQuery->getPostsByUserId($user['id']);
 
 require_once __DIR__ . '/../views/layout.php';

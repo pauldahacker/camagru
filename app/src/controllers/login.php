@@ -1,14 +1,28 @@
 <?php
 
-require_once __DIR__ . '/../core/validateUser.php';
-
 $view = __DIR__ . '/../views/login.view.php';
 $title = 'Login';
+
+
+function validateLogin($user, $password) {
+    $errors = [];
+
+    if (strlen($password) < 8 || strlen($password) > 255) {
+        $errors['password'] = 'Password must be 8-255 characters long';
+    }
+    if (!password_verify($password, $user->password)) {
+        $errors['password'] = 'Incorrect password';
+    }
+    if (!$user->isVerified) {
+        $errors['username'] = 'Please verify your email before logging in';
+    }
+    return $errors;
+}
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
-    $validUser = $query->getUserByUsername($name);
+    $validUser = $userQuery->getUserByUsername($name);
     if (!$validUser) {
         $errors['username'] = 'Username not found';
     } else {

@@ -18,14 +18,14 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (strlen($newPassword) < 8 || strlen($newPassword) > 255) {
             $errors['password'] = 'Password must be 8-255 characters long';
         } else {
-            $verifiedUser = $query->getUserByVerificationCode($codePost);
+            $verifiedUser = $userQuery->getUserByVerificationCode($codePost);
             if (!$verifiedUser) {
                 $errors['invalid_code'] = 'The verification code is invalid or has already been used.';
             } else {
-                if (!$query->updatePasswordById($verifiedUser->id, password_hash($newPassword, PASSWORD_DEFAULT))) {
+                if (!$userQuery->updatePasswordById($verifiedUser->id, password_hash($newPassword, PASSWORD_DEFAULT))) {
                     $errors['password_update'] = 'Failed to reset password. Please try again.';
                 } else {
-                    $query->updateVerificationCodeById($verifiedUser->id, null);
+                    $userQuery->updateVerificationCodeById($verifiedUser->id, null);
                     $passwordReset = true;
                 }
             }
@@ -34,7 +34,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     else {
         $verificationCode = bin2hex(random_bytes(16));
         $email = $user['mail'] ?? ($_POST['mail'] ?? '');
-        if ($query->updateVerificationCodeByEmail($email, $verificationCode)) {
+        if ($userQuery->updateVerificationCodeByEmail($email, $verificationCode)) {
             $verifyLink = getenv('BASE_URL') . "/recover?code=$verificationCode";
             $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
             $message = "Click this link to reset your password:\n\n$verifyLink\n\n";

@@ -10,7 +10,7 @@ if ($currentPage < 1) {
 	$currentPage = 1;
 }
 
-$totalPosts = $query->countPosts();
+$totalPosts = $postQuery->countPosts();
 
 $totalPages = (int) ceil($totalPosts / $postsPerPage);
 if ($totalPages < 1) {
@@ -22,6 +22,6 @@ if ($currentPage > $totalPages) {
 }
 
 $offset = ($currentPage - 1) * $postsPerPage;
-$posts = $query->getPostsPage($postsPerPage, $offset);
+$posts = $postQuery->getPostsPage($postsPerPage, $offset);
 
 require_once __DIR__ . '/../views/layout.php';

@@ -10,11 +10,11 @@ if (!$postId) {
 }
 
 if (empty($error)) {
-    $post = $query->getPostById($postId);
+    $post = $postQuery->getPostById($postId);
     if (!$post) {
         $error = 'Post not found';
     }
-    $postUsername = $query->getUsernameByUserId($post->userId);
+    $postUsername = $userQuery->getUsernameByUserId($post->userId);
 }
 
 require_once __DIR__ . '/../views/layout.php';

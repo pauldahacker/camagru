@@ -4,7 +4,7 @@
     <div class="post-image-container">
         <img src="<?php echo htmlspecialchars($post->imagePath); ?>" alt="Post">
     </div>
-    <p class="post-date">Posted on <?php echo date('F j, Y', strtotime($post->createdAt)); ?></p>
+    <p class="post-date">Posted on <?php echo date('F j, Y g:i A', strtotime($post->createdAt)); ?></p>
 <?php else: ?>
     <h2>Error</h2>
     <p><?php echo htmlspecialchars($error); ?></p>

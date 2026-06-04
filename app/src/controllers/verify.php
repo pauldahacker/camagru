@@ -5,23 +5,23 @@ $title = 'Verify Email';
 $code = $_GET['code'] ?? '';
 $error = '';
 
-function verifyUser($query, $code) {
+function verifyUser($userQuery, $code) {
     $error = '';
-    $verifiedUser = $query->getUserByVerificationCode($code);
+    $verifiedUser = $userQuery->getUserByVerificationCode($code);
     if (!$verifiedUser) {
         $error = 'The verification code is invalid.';
     }
     elseif ($verifiedUser && $verifiedUser->isVerified) {
         $error = 'Your email is already verified.';
     }
-    elseif (!$query->markUserVerifiedByCode($code)) {
+    elseif (!$userQuery->markUserVerifiedByCode($code)) {
         $error = 'Failed to verify email. Please try again.';
     }
     return $error;
 }
 
 if ($code) {
-    $error = verifyUser($query, $code);
+    $error = verifyUser($userQuery, $code);
 }
 else {
     $error = 'No verification code provided.';

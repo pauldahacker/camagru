@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$query = require_once __DIR__ . '/../src/core/bootstrap.php';
+require_once __DIR__ . '/../src/core/bootstrap.php';
 
 $uri = trim($_SERVER['REQUEST_URI'], '/');
 

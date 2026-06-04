@@ -1,0 +1,57 @@
+<?php
+
+class PostQueryBuilder {
+    protected $pdo;
+
+    public function __construct($pdo) {
+        $this->pdo = $pdo;
+    }
+
+    public function createPostsTable() {
+        $statement = $this->pdo->prepare("CREATE TABLE IF NOT EXISTS posts (
+            id SERIAL PRIMARY KEY,
+            user_id INTEGER NOT NULL,
+            image_path VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        )");
+        $statement->execute();
+    }
+
+    public function insertPost($userId, $imagePath) {
+        $statement = $this->pdo->prepare("INSERT INTO posts (user_id, image_path) VALUES (?, ?)");
+        $statement->execute([$userId, $imagePath]);
+    }
+
+    public function getAllPosts() {
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts ORDER BY created_at DESC");
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_CLASS, 'Post');
+    }
+
+    public function countPosts() {
+        $statement = $this->pdo->prepare("SELECT COUNT(*) FROM posts");
+        $statement->execute();
+        return (int) $statement->fetchColumn();
+    }
+
+    public function getPostsPage($limit, $offset) {
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts ORDER BY created_at DESC LIMIT ? OFFSET ?");
+        $statement->bindValue(1, (int) $limit, PDO::PARAM_INT);
+        $statement->bindValue(2, (int) $offset, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_CLASS, 'Post');
+    }
+
+    public function getPostsByUserId($userId) {
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts WHERE user_id = ? ORDER BY created_at DESC");
+        $statement->execute([$userId]);
+        return $statement->fetchAll(PDO::FETCH_CLASS, 'Post');
+    }
+
+    public function getPostById($postId) {
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts WHERE id = ?");
+        $statement->execute([$postId]);
+        return $statement->fetchObject('Post');
+    }
+}
