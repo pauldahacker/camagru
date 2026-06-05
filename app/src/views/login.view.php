@@ -4,6 +4,9 @@
     <p><?php echo "Welcome back, " . htmlspecialchars($user['username']) . "!"; ?></p>
 <?php else: ?>
     <h2>Log in with your credentials</h2>
+    <?php if (!empty($_GET['mail_sent'])): ?>
+        <p>A verification email has been sent to your new address. Please check your inbox to verify your email and then log in again.</p>
+    <?php endif; ?>
     <form action="/login" method="post">
         <span class="register-error"><?php echo htmlspecialchars($errors['username'] ?? ''); ?></span>
         <div class="register-field">

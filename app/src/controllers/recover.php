@@ -38,7 +38,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $verifyLink = getenv('BASE_URL') . "/recover?code=$verificationCode";
             $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
             $message = "Click this link to reset your password:\n\n$verifyLink\n\n";
-            $message = wordwrap($message, 70, "\r\n");
+            $message = wordwrap($message, 120, "\r\n");
 
             // Send
             if (mail($email, 'Reset Your Camagru Password', $message, $headers)) {

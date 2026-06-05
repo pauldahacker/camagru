@@ -54,7 +54,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $verifyLink = getenv('BASE_URL') . "/verify?code=$verificationCode";
         $headers = "From: " . getenv('SMTP_FROM') . "\r\n";
         $message = "Click this link to verify your new email:\n\n$verifyLink\n\n";
-        $message = wordwrap($message, 100, "\r\n");
+        $message = wordwrap($message, 120, "\r\n");
 
         if (mail($newEmail, 'Verify Your New Email', $message, $headers)) {
             $mailSent = true;
@@ -62,7 +62,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $userQuery->markUserUnverifiedById($userId);
             $updated = $userQuery->updateEmailById($userId, $newEmail) || $updated;
             session_destroy();
-            header('Location: /login');
+            header('Location: /login?mail_sent=1');
             exit ;
         } else {
             $errors['mail'] = "Failed to send verification email. Please try again.";
