@@ -70,7 +70,7 @@
     <div class="posts-grid">
       <?php foreach ($posts as $post): ?>
         <div class="post">
-          <a href="/post?id=<?= htmlspecialchars($post->id) ?>">
+          <a href="/post/<?= htmlspecialchars($post->id) ?>">
             <img src="<?= htmlspecialchars($post->imagePath) ?>" alt="Post">
           </a>
           <p class="post-info"><?= date('F j, Y g:i A', strtotime($post->createdAt)) ?></p>

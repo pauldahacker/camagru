@@ -14,7 +14,9 @@ if (empty($error)) {
     if (!$post) {
         $error = 'Post not found';
     }
-    $postUsername = $userQuery->getUsernameByUserId($post->userId);
+    else {
+        $postUsername = $userQuery->getUsernameByUserId($post->userId);
+    }
 }
 
 require_once __DIR__ . '/../views/layout.php';

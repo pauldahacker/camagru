@@ -11,7 +11,7 @@
     <?php else: ?>
         <div class="posts-grid">
             <?php foreach ($posts as $post): ?>
-                <a href="/post?id=<?= htmlspecialchars($post->id) ?>" class="post">
+                <a href="/post/<?= htmlspecialchars($post->id) ?>" class="post">
                     <img src="<?php echo htmlspecialchars($post->imagePath); ?>" alt="Post">
                     <p>Posted by <?= htmlspecialchars($userQuery->getUsernameByUserId($post->userId)) ?> on <?= date('F j, Y g:i A', strtotime($post->createdAt)) ?></p>
                 </a>

@@ -1,5 +1,7 @@
 <?php
 
+class RouteNotFoundException extends RuntimeException {}
+
 class Router {
     protected $routes = [];
 
@@ -20,7 +22,15 @@ class Router {
         if (array_key_exists($key, $this->routes)) {
             return $this->routes[$key];
         }
+        $parts = explode('/', $key, 3);
+        if (count($parts) >= 2 && array_key_exists($parts[0], $this->routes)) {
+            $_GET['id'] = $parts[1];
+            if (isset($parts[2])) {
+                $_GET['action'] = $parts[2];
+            }
+            return $this->routes[$parts[0]];
+        }
 
-        throw new Exception('No route defined for this URI.');
+        throw new RouteNotFoundException('No route defined for this URI.');
     }
 }

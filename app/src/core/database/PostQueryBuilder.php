@@ -13,6 +13,7 @@ class PostQueryBuilder {
             user_id INTEGER NOT NULL,
             image_path VARCHAR(255) NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            like_count INTEGER DEFAULT 0,
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
         )");
         $statement->execute();
@@ -24,7 +25,7 @@ class PostQueryBuilder {
     }
 
     public function getAllPosts() {
-        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts ORDER BY created_at DESC");
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\", like_count AS \"likeCount\" FROM posts ORDER BY created_at DESC");
         $statement->execute();
         return $statement->fetchAll(PDO::FETCH_CLASS, 'Post');
     }
@@ -36,7 +37,7 @@ class PostQueryBuilder {
     }
 
     public function getPostsPage($limit, $offset) {
-        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts ORDER BY created_at DESC LIMIT ? OFFSET ?");
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\", like_count AS \"likeCount\" FROM posts ORDER BY created_at DESC LIMIT ? OFFSET ?");
         $statement->bindValue(1, (int) $limit, PDO::PARAM_INT);
         $statement->bindValue(2, (int) $offset, PDO::PARAM_INT);
         $statement->execute();
@@ -44,13 +45,13 @@ class PostQueryBuilder {
     }
 
     public function getPostsByUserId($userId) {
-        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts WHERE user_id = ? ORDER BY created_at DESC");
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\", like_count AS \"likeCount\" FROM posts WHERE user_id = ? ORDER BY created_at DESC");
         $statement->execute([$userId]);
         return $statement->fetchAll(PDO::FETCH_CLASS, 'Post');
     }
 
     public function getPostById($postId) {
-        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\" FROM posts WHERE id = ?");
+        $statement = $this->pdo->prepare("SELECT id, user_id AS \"userId\", image_path AS \"imagePath\", created_at AS \"createdAt\", like_count AS \"likeCount\" FROM posts WHERE id = ?");
         $statement->execute([$postId]);
         return $statement->fetchObject('Post');
     }
