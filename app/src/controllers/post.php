@@ -4,18 +4,21 @@ $view = __DIR__ . '/../views/post.view.php';
 $title = 'Post Details';
 
 $error = '';
-$postId = $_GET['id'] ?? null;
-if (!$postId) {
-    $error = 'Post ID is required';
+$postIdRaw = $_GET['id'] ?? null;
+$postId = filter_var($postIdRaw, FILTER_VALIDATE_INT);
+$action = htmlspecialchars($_GET['action'] ?? '');
+
+if ($postId === false || $postId === null) {
+    $error = 'A valid post ID is required';
 }
 
 if (empty($error)) {
-    $post = $postQuery->getPostById($postId);
+    $post = $postQuery->getPostById((int) $postId);
     if (!$post) {
         $error = 'Post not found';
-    }
-    else {
+    } else {
         $postUsername = $userQuery->getUsernameByUserId($post->userId);
+        $postTime = date('F j, Y g:i A', strtotime($post->createdAt));
     }
 }
 

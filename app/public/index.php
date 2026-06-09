@@ -9,4 +9,8 @@ $router = Router::load('routes.php');
 
 $user = $_SESSION['user'] ?? null;
 
-require_once $router->direct($uri);
+try {
+    require_once $router->direct($uri);
+} catch (RouteNotFoundException $e) {
+    require_once __DIR__ . '/../src/controllers/404.php';
+}

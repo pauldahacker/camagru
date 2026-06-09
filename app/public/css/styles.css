@@ -115,6 +115,23 @@ header nav {
     display: block;
 }
 
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.like-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
 .field-with-action {
     display: flex;
     align-items: center;
@@ -432,6 +449,20 @@ header nav {
     justify-content: center;
 }
 
+.posts-container .posts-grid a.post {
+    display: block;
+    width: 100%;
+}
+
+.posts-container .posts-grid a.post img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.35rem;
+    margin-bottom: 0.5rem;
+}
+
 /* Recent posts sidebar: vertical, single-column scrollable list with up to 5 visible rows */
 .recent-posts {
     width: 260px;
@@ -484,49 +515,47 @@ header nav {
     box-shadow: 0 4px 0 #000000, 0 10px 18px rgba(74, 46, 22, 0.16);
 }
 
-.post img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 0.35rem;
-    margin-bottom: 0.75rem;
-}
 
-.post p {
-    margin: 0;
-    font-size: 0.9rem;
-}
-
-.pagination {
+.post-image-container {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
     justify-content: center;
-    margin-top: 1.5rem;
-}
-
-/* Overlay options container */
-#overlay-options {
-    max-height: 600px;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
-    background:  #a2babc;
-    border-radius: 0.5rem;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
+    margin-top: 1.5rem;
+    overflow: visible; /* allow positioned button to overlap outside */
 }
 
-/* Overlay thumbnail grid and buttons */
-.overlays-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
-    gap: 0.75rem;
-    max-height: calc((100px * 5) + (0.75rem * 4));
-    overflow-y: auto;
+.post-image-container img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.35rem;
+}
+
+/* place like button with its center at the image bottom-right corner */
+.post-image-container .like-form {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transform: translate(50%, 50%); /* center of the button sits at the corner */
+}
+
+.post-image-container .like-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.post-image-container .like-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .overlay-thumb {
@@ -617,14 +646,6 @@ header nav {
     align-items: center;
     font-size: 0.75rem;
     color: #21201f;
-}
-
-.post-image-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 400px);
-    margin-top: 1.5rem;
 }
 
 main {
