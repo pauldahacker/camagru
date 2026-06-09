@@ -484,6 +484,7 @@ header nav {
     display: flex;
     flex-direction: column;
     height: auto;
+    aspect-ratio: 1 / 1;
     min-height: 0; /* allow children to shrink in flexbox */
     overflow: hidden;
 }
