@@ -55,4 +55,14 @@ class PostQueryBuilder {
         $statement->execute([$postId]);
         return $statement->fetchObject('Post');
     }
+
+    public function incrementLikeCount($postId) {
+        $statement = $this->pdo->prepare("UPDATE posts SET like_count = like_count + 1 WHERE id = ?");
+        $statement->execute([$postId]);
+    }
+
+    public function decrementLikeCount($postId) {
+        $statement = $this->pdo->prepare("UPDATE posts SET like_count = like_count - 1 WHERE id = ?");
+        $statement->execute([$postId]);
+    }
 }

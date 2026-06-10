@@ -21,6 +21,12 @@ class LikeQueryBuilder {
         $statement->execute();
     }
 
+    public function userLiked($postId, $userId) {
+        $statement = $this->pdo->prepare("SELECT 1 FROM likes WHERE post_id = ? AND user_id = ? LIMIT 1");
+        $statement->execute([$postId, $userId]);
+        return $statement->fetchColumn() > 0;
+    }
+
     public function insertLike($postId, $userId) {
         $statement = $this->pdo->prepare("INSERT INTO likes (post_id, user_id) VALUES (?, ?)");
         $statement->execute([$postId, $userId]);

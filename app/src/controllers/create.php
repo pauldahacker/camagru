@@ -21,10 +21,9 @@ if (!$user) {
     exit ;
 }
 
-/**
- * Resize and crop image to a fixed square size (center-cropped).
- * Uses PHP GD to load, scale, and save.
- */
+
+// Resize image to a fixed square size
+// Uses PHP GD to load, scale, and save.
 function resizeAndCropImage($srcPath, $size = 600) {
     $info = getimagesize($srcPath);
     if (!$info) {

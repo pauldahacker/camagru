@@ -23,7 +23,17 @@ if (empty($error)) {
             if (!$user) {
                 $error = 'You must be logged in to like posts!';
             } else {
-                echo "LIKED --> Post ID: $postId";
+                $likeUserId = $user['id'];
+                if ($likeQuery->userLiked($postId, $likeUserId)) {
+                    $likeQuery->removeLike($postId, $likeUserId);
+                    $postQuery->decrementLikeCount($postId);
+                }
+                else {
+                    $likeQuery->insertLike($postId, $likeUserId);
+                    $postQuery->incrementLikeCount($postId);
+                }
+                header('Location: /post/' . $postId);
+                exit ;
             }
         }
     }
