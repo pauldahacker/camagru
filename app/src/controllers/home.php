@@ -3,7 +3,7 @@
 $view = __DIR__ . '/../views/home.view.php';
 $title = 'Home';
 
-$postsPerPage = 10;
+$postsPerPage = 5;
 $currentPage = (int) ($_GET['page'] ?? 1);
 
 if ($currentPage < 1) {
