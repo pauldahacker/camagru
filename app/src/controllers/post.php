@@ -21,7 +21,7 @@ if (empty($error)) {
         $postTime = date('F j, Y g:i A', strtotime($post->createdAt));
         if ($action === 'like') {
             if (!$user) {
-                $error = 'You must be logged in to like posts.';
+                $error = 'You must be logged in to like posts!';
             } else {
                 echo "LIKED --> Post ID: $postId";
             }

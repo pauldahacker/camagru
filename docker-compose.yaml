@@ -8,7 +8,8 @@ services:
     ports:
       - "8080:80" # Map computer port 8080 to the container's 80
     volumes:
-      - ./app:/var/www/html # Map app directory to nginx html directory for Hot Reloading
+      - ./app:/var/www/html # Map source code for Hot Reloading
+      - uploads:/var/www/html/public/uploads
     depends_on:
       - app
   app:
@@ -19,7 +20,8 @@ services:
     env_file:
       - .env
     volumes:
-      - ./app:/var/www/html # Map app directory to container for Hot Reloading
+      - ./app:/var/www/html # Map source code for hot Reloading
+      - uploads:/var/www/html/public/uploads
   db:
     image: postgres:15-alpine
     container_name: camagru_db
@@ -34,3 +36,4 @@ services:
 
 volumes:
   db_data: # users don't vanish when container is removed
+  uploads:

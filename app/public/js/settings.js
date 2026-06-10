@@ -1,4 +1,4 @@
-(function(){
+(function () {
   document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('.edit-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
