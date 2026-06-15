@@ -12,6 +12,7 @@ if ($user && !$user['is_verified']) {
 }
 
 elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    CSRF::validate();
     if (!empty($_POST['code'])) {
         $codePost = $_POST['code'];
         $newPassword = $_POST['password'] ?? '';

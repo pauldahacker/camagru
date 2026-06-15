@@ -8,12 +8,15 @@ require_once __DIR__ . '/../core/database/PostQueryBuilder.php';
 require_once __DIR__ . '/../core/database/LikeQueryBuilder.php';
 require_once __DIR__ . '/../core/database/CommentQueryBuilder.php';
 require_once __DIR__ . '/../core/Router.php';
+require_once __DIR__ . '/../core/CSRF.php';
 
 $pdo = Connection::make();
 $userQuery = new UserQueryBuilder($pdo);
 $postQuery = new PostQueryBuilder($pdo);
 $likeQuery = new LikeQueryBuilder($pdo);
 $commentQuery = new CommentQueryBuilder($pdo);
+
+CSRF::token();
 
 $userQuery->createUsersTable();
 $postQuery->createPostsTable();

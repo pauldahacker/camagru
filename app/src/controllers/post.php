@@ -6,20 +6,21 @@ $title = 'Post Details';
 $error = '';
 $postIdRaw = $_GET['id'] ?? null;
 $postId = filter_var($postIdRaw, FILTER_VALIDATE_INT);
-$action = htmlspecialchars($_GET['action'] ?? '');
+$action = $_GET['action'] ?? '';
 
-if ($postId === false || $postId === null) {
+if (!$postId) {
     $error = 'A valid post ID is required';
 }
 
-if (empty($error)) {
+else {
     $post = $postQuery->getPostById((int) $postId);
     if (!$post) {
         $error = 'Post not found';
     } else {
         $postUsername = $userQuery->getUsernameByUserId($post->userId);
         $postTime = date('F j, Y g:i A', strtotime($post->createdAt));
-        if ($action === 'like') {
+        if ($action === 'like' && $_SERVER['REQUEST_METHOD'] == 'POST') {
+            CSRF::validate();
             if (!$user) {
                 $error = 'You must be logged in to like posts!';
             } else {

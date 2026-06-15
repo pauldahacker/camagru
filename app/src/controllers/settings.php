@@ -12,6 +12,7 @@ if (!$user) {
 }
 
 elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    CSRF::validate();
     $newUsername = trim($_POST['username'] ?? '');
     $newEmail = trim($_POST['mail'] ?? '');
     $userId = $user['id'];

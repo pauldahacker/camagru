@@ -60,6 +60,7 @@
     <form id="final-upload-form" method="POST" action="/create" enctype="multipart/form-data" style="display:none;">
       <input type="file" name="final_image" id="final_image" accept="image/png,image/jpeg,image/gif">
       <input type="hidden" name="overlay_meta" id="overlay_meta" value="">
+      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
     </form>
   </div>
 

@@ -8,6 +8,7 @@ $errors = [];
 $mailSent = false;
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    CSRF::validate();
     $email = $_POST['mail'] ?? '';
     $name = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';

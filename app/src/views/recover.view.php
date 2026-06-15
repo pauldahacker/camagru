@@ -17,6 +17,7 @@
                     <input type="password" id="password" name="password" required>
                 </div>
                 <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Reset Password</button>
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
             </form>
         <?php else: ?>
             <form action="/recover" method="post">
@@ -28,6 +29,7 @@
                     >
                 </div>
                 <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Submit</button>
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
             </form>
         <?php endif; ?>
     <?php endif; ?>

@@ -2,13 +2,14 @@
     <nav>
         <a class="site-title vast-shadow-regular" href="/">Camagru</a>
 
-        <?php if ($title !== 'Create Post'): ?>
-            <a class="create-button vast-shadow-regular" href="/create">Create Post</a>
-        <?php endif; ?>
+        <a class="create-button vast-shadow-regular <?= $title === 'Create Post' ? 'hidden' : '' ?>" href="/create">Create Post</a>
 
         <div class="nav-actions">
             <?php if ($user): ?>
-                <a class="nav-button vast-shadow-regular" href="/logout">Logout</a>
+                <form action="/logout" method="POST">
+                    <button class="nav-button vast-shadow-regular" type="submit">Logout</button>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
+                </form>
                 <a class="settings-button" href="/settings"><img src="/png/settings.png" alt="Settings"></a>
             <?php else: ?>
                 <a class="nav-button vast-shadow-regular" href="/register">Register</a>

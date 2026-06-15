@@ -20,6 +20,7 @@ function validateLogin($user, $password) {
 }
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    CSRF::validate();
     $name = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
     $validUser = $userQuery->getUserByUsername($name);

@@ -99,6 +99,7 @@ function composeImage($srcPath, $overlayMeta, $outputPath) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    CSRF::validate();
     $error = null;
     if (empty($_FILES['final_image']) || $_FILES['final_image']['error'] !== UPLOAD_ERR_OK) {
         $error = 'No file uploaded. Please choose an image to upload.';

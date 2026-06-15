@@ -9,6 +9,7 @@
                 <img src="/png/heart.png" alt="Like">
                 <span class="like-count"><?php echo htmlspecialchars($post->likeCount); ?></span>
             </button>
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
         </form>
     </div>
     <p class="post-date">Posted on <?php echo htmlspecialchars($postTime); ?></p>

@@ -739,3 +739,7 @@ footer p {
         max-height: calc((220px * 3) + (1rem * 2));
     }
 }
+
+.hidden {
+    visibility: hidden;
+}

@@ -27,6 +27,7 @@
             <label for="password">Password:</label>
             <input type="password" id="password" name="password">
         </div>
+        
         <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Submit</button>
     </form>
     <p>Already have an account? <a href="/login" class="page-link">Login here</a></p>

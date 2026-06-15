@@ -1,7 +1,10 @@
 <?php
 
-$_SESSION = [];
-session_destroy();
+if ($_SERVER['REQUEST_METHOD'] == 'POST')
+{
+    $_SESSION = [];
+    session_destroy();
 
-header('Location: /');
-exit;
+    header('Location: /');
+    exit;
+}

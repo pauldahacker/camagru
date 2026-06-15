@@ -19,6 +19,7 @@
             <input type="password" id="password" name="password">
         </div>
         <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Login</button>
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
     </form>
     <a href="/recover" class="page-link slackey-regular" style="margin-top: 1rem;" type="button">Forgot Password</a>
     <p>Don't have an account? <a href="/register" class="page-link">Register here</a></p>
