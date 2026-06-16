@@ -7,23 +7,27 @@ $error = '';
 $postIdRaw = $_GET['id'] ?? null;
 $postId = filter_var($postIdRaw, FILTER_VALIDATE_INT);
 $action = $_GET['action'] ?? '';
+$comments = null;
 
 if (!$postId) {
     $error = 'A valid post ID is required';
 }
 
 else {
+    $comments = $commentQuery->getCommentsByPostId($postId);
     $post = $postQuery->getPostById((int) $postId);
     if (!$post) {
         $error = 'Post not found';
     } else {
         $postUsername = $userQuery->getUsernameByUserId($post->userId);
         $postTime = date('F j, Y g:i A', strtotime($post->createdAt));
-        if ($action === 'like' && $_SERVER['REQUEST_METHOD'] == 'POST') {
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             CSRF::validate();
             if (!$user) {
-                $error = 'You must be logged in to like posts!';
-            } else {
+                $error = 'You must be logged in to like or comment on posts!';
+            }
+            elseif ($action === 'like')
+            {
                 $likeUserId = $user['id'];
                 if ($likeQuery->userLiked($postId, $likeUserId)) {
                     $likeQuery->removeLike($postId, $likeUserId);
@@ -35,6 +39,19 @@ else {
                 }
                 header('Location: /post/' . $postId);
                 exit ;
+            }
+            elseif ($action === 'comment')
+            {
+                $commentUserId = $user['id'];
+                $content = $_POST['comment'] ?? '';
+                if ($content === '') {
+                    $error = 'Comments cannot be empty';
+                }
+                else {
+                    $commentQuery->insertComment($postId, $commentUserId, $content);
+                    header('Location: /post/' . $postId);
+                    exit ;
+                }
             }
         }
     }
