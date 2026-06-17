@@ -43,9 +43,12 @@ else {
             elseif ($action === 'comment')
             {
                 $commentUserId = $user['id'];
-                $content = $_POST['comment'] ?? '';
+                $content = trim($_POST['comment'] ?? '');
                 if ($content === '') {
                     $error = 'Comments cannot be empty';
+                }
+                elseif (strlen($content) > 1000) {
+                    $error = 'Comments cannot exceed 1000 characters';
                 }
                 else {
                     $commentQuery->insertComment($postId, $commentUserId, $content);

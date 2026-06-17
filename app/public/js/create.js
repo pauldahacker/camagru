@@ -52,9 +52,7 @@
     inputFileUrl = URL.createObjectURL(inputFile);
     filePreview.style.display = 'block';
     filePreview.src = inputFileUrl;
-    filePreview.onload = function () {
-      URL.revokeObjectURL(filePreview.src);
-    };
+    filePreview.onload = null;
   }
 
   function showWebcam() {
@@ -208,6 +206,8 @@
   }
 
   function fillPreviewCanvas(imageSrc) {
+    console.log("Loading image:", imageSrc);
+
     // Set canvas to fixed 600x600
     previewCanvas.width = POST_SIZE;
     previewCanvas.height = POST_SIZE;
@@ -218,6 +218,7 @@
     const ctx = previewCanvas.getContext('2d');
     const img = new Image();
     img.onload = function() {
+      console.log("Image loaded successfully");
       // center-crop the source image to a square, then draw scaled to POST_SIZE
       const iw = img.naturalWidth || img.width;
       const ih = img.naturalHeight || img.height;
@@ -238,13 +239,22 @@
       drawBaseAndOverlay();
     };
     img.src = imageSrc;
+    img.onerror = function() {
+      console.log("Image failed");
+    };
   }
 
   function drawBaseAndOverlay() {
     const ctx = previewCanvas.getContext('2d');
+    console.log("Drawing image");
+
     ctx.clearRect(0, 0, POST_SIZE, POST_SIZE);
+
     if (cachedBaseImage && baseCrop) {
       ctx.drawImage(cachedBaseImage, baseCrop.sx, baseCrop.sy, baseCrop.size, baseCrop.size, 0, 0, POST_SIZE, POST_SIZE);
+      console.log(
+            ctx.getImageData(300, 300, 1, 1).data
+        );
     }
     if (selectedOverlay) drawSelectedOverlay();
   }

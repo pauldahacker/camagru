@@ -9,7 +9,7 @@
 }
 
 /* Visible focus states for keyboard users */
-:where(.site-title, .nav-button, .page-link, .big-input-button, a.post, input[type="file"]) :focus-visible {
+:where(.site-title, .nav-button, .comment-button .page-link, .big-input-button, a.post, input[type="file"]) :focus-visible {
     outline: 3px solid #ffd54d;
     outline-offset: 3px;
 }
@@ -74,7 +74,7 @@ a {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1rem 2rem 0;
+    padding: 1rem 2rem 2rem;
 }
 
 header {
@@ -217,11 +217,6 @@ header nav {
     box-shadow: 0 7px 0 #000000, 0 14px 22px rgba(74, 46, 22, 0.2);
 }
 
-.create-button:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 0 #38178c, 0 8px 14px rgba(74, 46, 22, 0.16);
-}
-
 /* Centered create page styles */
 .centered-create {
     display: flex;
@@ -290,11 +285,6 @@ header nav {
 .big-input-button:hover {
     transform: translateY(-3px);
     box-shadow: 0 7px 0 #000000, 0 14px 22px rgba(74, 46, 22, 0.2);
-}
-
-.big-input-button:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 0 #38178c, 0 8px 14px rgba(74, 46, 22, 0.16);
 }
 
 .centered-section {
@@ -401,11 +391,6 @@ header nav {
 .nav-button:hover {
     transform: translateY(-3px);
     box-shadow: 0 7px 0 #000000, 0 14px 22px rgba(74, 46, 22, 0.2);
-}
-
-.nav-button:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 0 #38178c, 0 8px 14px rgba(74, 46, 22, 0.16);
 }
 
 .file-preview {
@@ -598,11 +583,6 @@ header nav {
     box-shadow: 0 7px 0 #000000, 0 14px 22px rgba(74, 46, 22, 0.2);
 }
 
-.page-link:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 0 #38178c, 0 8px 14px rgba(74, 46, 22, 0.16);
-}
-
 .post-title {
     display: flex;
     justify-content: center;
@@ -666,6 +646,47 @@ header nav {
     text-align: center;
 }
 
+.comment-area {
+    background: rgba(207, 207, 207, 0.615);
+    width: 100%;
+    border: 1px solid gray;
+    border-radius: 1rem;
+}
+
+.comment-box {
+    border-top: 1px solid gray;
+}
+
+.comment-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.comment-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.comment-button {
+    display: block;
+    margin-left: auto;
+    margin-top: 10px;
+    margin-bottom: 50px;
+    min-width: 7.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #000000;
+    border-radius: 0.35rem;
+    background: #000000;
+    color: #f1f1f1;
+    font-size: 0.95rem;
+}
+
+.comment-button:hover {
+    background: #3c1c85;
+}
+
 main {
     display: flex;
     flex: 1;
@@ -705,6 +726,9 @@ footer p {
     }
 
     .nav-button {
+        min-width: 6.5rem;
+    }
+    .comment-button {
         min-width: 6.5rem;
     }
     .page-wrapper {
