@@ -26,7 +26,7 @@
         <?php else: ?>
             <?php foreach ($comments as $comment): ?>
                 <div class="comment-box">
-                    <p class="vast-shadow-regular"><?= htmlspecialchars($userQuery->getUsernameByUserId($comment->userId)) ?> on <?= date('F j, Y g:i A', strtotime($comment->createdAt)) ?>:</p>
+                    <p class="vast-shadow-regular"><?= htmlspecialchars($comment->username) ?> on <?= date('F j, Y g:i A', strtotime($comment->createdAt)) ?>:</p>
                     <p><?= htmlspecialchars($comment->content)?></p>
                 </div>
             <?php endforeach; ?>

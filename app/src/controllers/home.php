@@ -24,4 +24,8 @@ if ($currentPage > $totalPages) {
 $offset = ($currentPage - 1) * $postsPerPage;
 $posts = $postQuery->getPostsPage($postsPerPage, $offset);
 
+foreach ($posts as $post) {
+	$post->username = $userQuery->getUsernameByUserId($post->userId);
+}
+
 require_once __DIR__ . '/../views/layout.php';

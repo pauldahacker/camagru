@@ -6,4 +6,5 @@ class Post {
     public $imagePath;
     public $createdAt;
     public $likeCount;
+    public $username;
 }

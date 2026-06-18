@@ -6,4 +6,5 @@ class Comment {
     public $userId;
     public $content;
     public $createdAt;
+    public $username;
 }

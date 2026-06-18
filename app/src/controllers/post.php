@@ -14,11 +14,14 @@ if (!$postId) {
 }
 
 else {
-    $comments = $commentQuery->getCommentsByPostId($postId);
     $post = $postQuery->getPostById((int) $postId);
     if (!$post) {
         $error = 'Post not found';
     } else {
+        $comments = $commentQuery->getCommentsByPostId($postId);
+        foreach ($comments as $comment) {
+            $comment->username = $userQuery->getUsernameByUserId($comment->userId);
+        }
         $postUsername = $userQuery->getUsernameByUserId($post->userId);
         $postTime = date('F j, Y g:i A', strtotime($post->createdAt));
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
