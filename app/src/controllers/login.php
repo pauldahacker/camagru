@@ -6,11 +6,15 @@ $title = 'Login';
 
 function validateLogin($user, $password) {
     $errors = [];
+    $pattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/';
 
     if (strlen($password) < 8 || strlen($password) > 255) {
         $errors['password'] = 'Password must be 8-255 characters long';
     }
-    if (!password_verify($password, $user->password)) {
+    elseif (!preg_match($pattern, $password)) {
+        $errors['password'] = 'Password must contain at least one uppercase and one digit';
+    }
+    elseif (!password_verify($password, $user->password)) {
         $errors['password'] = 'Incorrect password';
     }
     if (!$user->isVerified) {

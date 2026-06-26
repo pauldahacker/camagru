@@ -29,6 +29,8 @@
         </div>
         
         <button class="page-link slackey-regular" style="margin-top: 1rem;" type="submit">Submit</button>
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
+
     </form>
     <p>Already have an account? <a href="/login" class="page-link">Login here</a></p>
 <?php endif; ?>
