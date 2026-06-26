@@ -83,7 +83,6 @@
 
 </div>
 
-<!-- Inline fallback: basic handlers if external JS fails to load -->
 <script>
   (function () {
     try {
