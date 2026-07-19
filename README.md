@@ -25,6 +25,6 @@ MVC:
 
 Other useful guides:
 
-MDN Fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
-MDN Using Fetch: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-MDN Response.json(): https://developer.mozilla.org/en-US/docs/Web/API/Response/json
+  - MDN Fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
+  - MDN Using Fetch: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+  - MDN Response.json(): https://developer.mozilla.org/en-US/docs/Web/API/Response/json
