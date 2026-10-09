@@ -18,7 +18,7 @@ cd camagru
 cp .env.example .env   # fill in the values
 ```
 
-| Variable | Description |
+| env Variable | Description |
 |---|---|
 | `BASE_URL` | Public URL of the app, e.g. `http://localhost:8080` |
 | `DB_NAME`, `DB_USER`, `DB_PASS` | PostgreSQL credentials (any values) |
