@@ -1,4 +1,46 @@
-References (WIP)
+# Summary
+
+**Camagru is part of 42's Advanced Curriculum.**
+
+The PDF of the original subject is attached.
+
+The goal is to create a small web application (Instagram 2012-style) allowing basic photo and video editing using webcam and some predefined images.
+
+**Stack: PHP 8 (FPM), nginx, PostgreSQL, vanilla JS.**
+
+## Requirements
+- Docker + Docker Compose v2
+  
+## Setup
+```
+git clone <repository-url>
+cd camagru
+cp .env.example .env   # fill in the values
+```
+
+| Variable | Description |
+|---|---|
+| `BASE_URL` | Public URL of the app, e.g. `http://localhost:8080` |
+| `DB_NAME`, `DB_USER`, `DB_PASS` | PostgreSQL credentials (any values) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | SMTP server for verification / recovery emails |
+
+## Run
+```
+docker compose up --build -d
+```
+Open http://localhost:8080
+
+## Stop
+```
+docker compose down
+```
+
+## Reset (deletes all users, posts and uploads)
+```
+docker compose down -v
+```
+
+# References:
 
 Docker recap:
   - nginx + PHP:8-FPM https://marc.it/dockerize-application-with-nginx-and-php8
