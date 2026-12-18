@@ -2,7 +2,7 @@
 
 $view = __DIR__ . '/../views/verify.view.php';
 $title = 'Verify Email';
-$code = $_GET['code'] ?? '';
+$code = getStr('code');
 $error = '';
 
 function verifyUser($userQuery, $code) {

@@ -12,7 +12,8 @@ class CSRF {
 
     public static function validate(): void
     {
-        if (!isset($_POST['csrf_token']) || !hash_equals(self::token(), $_POST['csrf_token'])) {
+        $sent = $_POST['csrf_token'] ?? null;
+        if (!is_string($sent) || !hash_equals(self::token(), $sent)) {
             http_response_code(403);
             exit('Invalid CSRF token');
         }

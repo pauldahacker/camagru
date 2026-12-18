@@ -28,12 +28,14 @@ class LikeQueryBuilder {
     }
 
     public function insertLike($postId, $userId) {
-        $statement = $this->pdo->prepare("INSERT INTO likes (post_id, user_id) VALUES (?, ?)");
+        $statement = $this->pdo->prepare("INSERT INTO likes (post_id, user_id) VALUES (?, ?) ON CONFLICT (post_id, user_id) DO NOTHING");
         $statement->execute([$postId, $userId]);
+        return $statement->rowCount() > 0;
     }
 
     public function removeLike($postId, $userId) {
         $statement = $this->pdo->prepare("DELETE FROM likes WHERE post_id = ? AND user_id = ?");
         $statement->execute([$postId, $userId]);
+        return $statement->rowCount() > 0;
     }
 }

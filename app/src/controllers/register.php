@@ -9,9 +9,9 @@ $mailSent = false;
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     CSRF::validate();
-    $email = $_POST['mail'] ?? '';
-    $name = $_POST['username'] ?? '';
-    $password = $_POST['password'] ?? '';
+    $email = postStr('mail');
+    $name = postStr('username');
+    $password = postStr('password');
     $verificationCode = bin2hex(random_bytes(16));
     $errors = validateNewUser($email, $name, $password, $userQuery);
     if (empty($errors)) {

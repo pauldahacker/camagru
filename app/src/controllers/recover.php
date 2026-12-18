@@ -1,10 +1,12 @@
 <?php
 
+require_once __DIR__ . '/../core/validateUser.php';
+
 $view = __DIR__ . '/../views/recover.view.php';
 $title = 'Recover Password';
 $errors = [];
 $mailSent = false;
-$code = $_GET['code'] ?? ($_POST['code'] ?? '');
+$code = getStr('code') !== '' ? getStr('code') : postStr('code');
 $passwordReset = false;
 
 if ($user && !$user['is_verified']) {
@@ -13,11 +15,12 @@ if ($user && !$user['is_verified']) {
 
 elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     CSRF::validate();
-    if (!empty($_POST['code'])) {
-        $codePost = $_POST['code'];
-        $newPassword = $_POST['password'] ?? '';
-        if (strlen($newPassword) < 8 || strlen($newPassword) > 255) {
-            $errors['password'] = 'Password must be 8-255 characters long';
+    if (postStr('code') !== '') {
+        $codePost = postStr('code');
+        $newPassword = postStr('password');
+        $passwordError = validatePassword($newPassword);
+        if ($passwordError) {
+            $errors['password'] = $passwordError;
         } else {
             $verifiedUser = $userQuery->getUserByVerificationCode($codePost);
             if (!$verifiedUser) {
@@ -34,7 +37,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     else {
         $verificationCode = bin2hex(random_bytes(16));
-        $email = $user['mail'] ?? ($_POST['mail'] ?? '');
+        $email = $user['mail'] ?? postStr('mail');
         if ($userQuery->updateVerificationCodeByEmail($email, $verificationCode)) {
             $verifyLink = getenv('BASE_URL') . "/recover?code=$verificationCode";
             $headers = "From: " . getenv('SMTP_FROM') . "\r\n";

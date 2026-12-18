@@ -11,10 +11,17 @@ if (!$user) {
     $errors['not_logged_in'] = 'You must be logged in to access this page.';
 }
 
+elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'notifications') {
+    CSRF::validate();
+    $userQuery->updateNotifyCommentsById($user['id'], isset($_POST['notify_comments']));
+    header('Location: /settings?saved=1');
+    exit ;
+}
+
 elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     CSRF::validate();
-    $newUsername = trim($_POST['username'] ?? '');
-    $newEmail = trim($_POST['mail'] ?? '');
+    $newUsername = trim(postStr('username'));
+    $newEmail = trim(postStr('mail'));
     $userId = $user['id'];
     $updated = false;
     if (($newUsername === '' || $newUsername === $user['username']) && ($newEmail === '' || $newEmail === $user['mail'])) {
@@ -69,6 +76,12 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors['mail'] = "Failed to send verification email. Please try again.";
         }
     }
+}
+
+$notifyComments = true;
+if ($user) {
+    $freshUser = $userQuery->getUserById($user['id']);
+    $notifyComments = $freshUser ? (bool) $freshUser->notifyComments : true;
 }
 
 require_once __DIR__ . '/../views/layout.php';

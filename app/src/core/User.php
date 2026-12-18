@@ -7,4 +7,5 @@ class User {
     public $password;
     public $verificationCode;
     public $isVerified;
+    public $notifyComments;
 }

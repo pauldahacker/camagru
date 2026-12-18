@@ -14,9 +14,12 @@ class UserQueryBuilder {
             username VARCHAR(255) NOT NULL UNIQUE,
             password VARCHAR(255) NOT NULL,
             verification_code VARCHAR(255),
-            is_verified BOOLEAN NOT NULL DEFAULT FALSE
+            is_verified BOOLEAN NOT NULL DEFAULT FALSE,
+            notify_comments BOOLEAN NOT NULL DEFAULT TRUE
         )");
         $statement->execute();
+        // Older databases were created without this column
+        $this->pdo->exec("ALTER TABLE users ADD COLUMN IF NOT EXISTS notify_comments BOOLEAN NOT NULL DEFAULT TRUE");
     }
 
     public function insertUser($email, $username, $password, $verificationCode) {
@@ -45,7 +48,7 @@ class UserQueryBuilder {
     public function selectAllUsers() {
         $statement = $this->pdo->prepare("SELECT id, mail, username, password,
         verification_code AS \"verificationCode\",
-        is_verified AS \"isVerified\" FROM users");
+        is_verified AS \"isVerified\", notify_comments AS \"notifyComments\" FROM users");
         $statement->execute();
         return $statement->fetchAll(PDO::FETCH_CLASS, 'User');
     }
@@ -53,7 +56,7 @@ class UserQueryBuilder {
     public function getUserByUsername($username) {
         $statement = $this->pdo->prepare("SELECT id, mail, username, password,
         verification_code AS \"verificationCode\",
-        is_verified AS \"isVerified\" FROM users WHERE username = ?");
+        is_verified AS \"isVerified\", notify_comments AS \"notifyComments\" FROM users WHERE username = ?");
         $statement->execute([$username]);
         return $statement->fetchObject('User');
     }
@@ -61,7 +64,7 @@ class UserQueryBuilder {
     public function getUserByVerificationCode($code) {
         $statement = $this->pdo->prepare("SELECT id, mail, username, password,
         verification_code AS \"verificationCode\",
-        is_verified AS \"isVerified\" FROM users WHERE verification_code = ?");
+        is_verified AS \"isVerified\", notify_comments AS \"notifyComments\" FROM users WHERE verification_code = ?");
         $statement->execute([$code]);
         return $statement->fetchObject('User');
     }
@@ -108,8 +111,16 @@ class UserQueryBuilder {
         return $statement->rowCount() > 0;
     }
 
+    public function updateNotifyCommentsById($id, $notify) {
+        $statement = $this->pdo->prepare("UPDATE users SET notify_comments = ? WHERE id = ?");
+        $statement->bindValue(1, (bool) $notify, PDO::PARAM_BOOL);
+        $statement->bindValue(2, $id, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->rowCount() > 0;
+    }
+
     public function getUserById($id) {
-        $statement = $this->pdo->prepare("SELECT id, mail, username, password, verification_code AS \"verificationCode\", is_verified AS \"isVerified\" FROM users WHERE id = ?");
+        $statement = $this->pdo->prepare("SELECT id, mail, username, password, verification_code AS \"verificationCode\", is_verified AS \"isVerified\", notify_comments AS \"notifyComments\" FROM users WHERE id = ?");
         $statement->execute([$id]);
         return $statement->fetchObject('User');
     }

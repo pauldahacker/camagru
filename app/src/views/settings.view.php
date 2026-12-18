@@ -27,6 +27,19 @@
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
 
         </form>
+
+        <form action="/settings" method="post" class="notify-form">
+            <input type="hidden" name="form" value="notifications">
+            <label class="notify-label">
+                <input type="checkbox" name="notify_comments" value="1" <?= $notifyComments ? 'checked' : '' ?>>
+                Email me when someone comments on my pictures
+            </label>
+            <button class="page-link slackey-regular" type="submit">Save preference</button>
+            <?php if (!empty($_GET['saved'])): ?>
+                <p>Preference saved.</p>
+            <?php endif; ?>
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CSRF::token()) ?>">
+        </form>
         <script src="/js/settings.js"></script>
     <?php endif; ?>
 </div>

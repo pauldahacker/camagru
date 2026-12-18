@@ -15,6 +15,8 @@ $pngList = [
     'Alien 3' => $pngPublicDir . 'alien_3.png',
 ];
 $imageSize = 600; // 600x600
+$maxUploadBytes = 10 * 1024 * 1024; // 10 MB
+$maxImageSide = 4096; // larger images could exhaust PHP memory when GD decodes them
 
 if (!$user) {
     header('Location: /login');
@@ -101,12 +103,17 @@ function composeImage($srcPath, $overlayMeta, $outputPath) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     CSRF::validate();
     $error = null;
-    if (empty($_FILES['final_image']) || $_FILES['final_image']['error'] !== UPLOAD_ERR_OK) {
+    $uploadError = $_FILES['final_image']['error'] ?? UPLOAD_ERR_NO_FILE;
+    if ($uploadError === UPLOAD_ERR_INI_SIZE || $uploadError === UPLOAD_ERR_FORM_SIZE
+        || ($uploadError === UPLOAD_ERR_OK && $_FILES['final_image']['size'] > $maxUploadBytes)) {
+        $error = 'This image is too large. The maximum size is 10 MB.';
+    }
+    elseif ($uploadError !== UPLOAD_ERR_OK) {
         $error = 'No file uploaded. Please choose an image to upload.';
     }
     else {
         $file = $_FILES['final_image'];
-        $overlayMetaRaw = $_POST['overlay_meta'] ?? '';
+        $overlayMetaRaw = postStr('overlay_meta');
         $overlayMeta = json_decode($overlayMetaRaw, true);
 
         if (!is_array($overlayMeta) || empty($overlayMeta['name'])) {
@@ -127,8 +134,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!is_string($mime) || !str_starts_with($mime, 'image/')) {
                     $error = 'Only image files are allowed. Please upload a valid image.';
                 }
-                elseif (getimagesize($tmpPath) === false) {
+                elseif (($dims = getimagesize($tmpPath)) === false
+                    || !in_array($dims[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_GIF], true)) {
                     $error = 'Unsupported image format. Please upload JPG, PNG, or GIF.';
+                }
+                elseif ($dims[0] > $maxImageSide || $dims[1] > $maxImageSide) {
+                    $error = 'This image is too large. The maximum is ' . $maxImageSide . 'x' . $maxImageSide . ' pixels.';
                 }
                 else {
                     $fileName = bin2hex(random_bytes(16)) . '.jpg';

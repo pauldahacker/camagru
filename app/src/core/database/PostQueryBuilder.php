@@ -56,6 +56,13 @@ class PostQueryBuilder {
         return $statement->fetchObject('Post');
     }
 
+    // Deletes only if the post belongs to $userId; returns true if a row was removed
+    public function deletePostByOwner($postId, $userId) {
+        $statement = $this->pdo->prepare("DELETE FROM posts WHERE id = ? AND user_id = ?");
+        $statement->execute([$postId, $userId]);
+        return $statement->rowCount() > 0;
+    }
+
     public function incrementLikeCount($postId) {
         $statement = $this->pdo->prepare("UPDATE posts SET like_count = like_count + 1 WHERE id = ?");
         $statement->execute([$postId]);

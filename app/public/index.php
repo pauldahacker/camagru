@@ -5,7 +5,7 @@ require_once __DIR__ . '/../src/core/bootstrap.php';
 
 $uri = trim($_SERVER['REQUEST_URI'], '/');
 
-$router = Router::load('routes.php');
+$router = Router::load(__DIR__ . '/../src/routes.php');
 
 $user = $_SESSION['user'] ?? null;
 

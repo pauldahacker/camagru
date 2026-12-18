@@ -25,8 +25,8 @@ function validateLogin($user, $password) {
 
 if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     CSRF::validate();
-    $name = $_POST['username'] ?? '';
-    $password = $_POST['password'] ?? '';
+    $name = postStr('username');
+    $password = postStr('password');
     $validUser = $userQuery->getUserByUsername($name);
     if (!$validUser) {
         $errors['username'] = 'Username not found';
@@ -35,6 +35,7 @@ if (!$user && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     
     if (empty($errors)) {
+        session_regenerate_id(true); // new session id on login (prevents session fixation)
         $_SESSION['user'] = [
             'id' => $validUser->id,
             'username' => $validUser->username,

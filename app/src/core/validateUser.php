@@ -1,8 +1,21 @@
 <?php
 
+// Returns an error message, or null if the password is strong enough.
+// Used by registration and password reset so both enforce the same rules.
+function validatePassword($password) {
+    $pattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/';
+
+    if (strlen($password) < 8 || strlen($password) > 255) {
+        return 'Password must be 8-255 characters long';
+    }
+    if (!preg_match($pattern, $password)) {
+        return 'Password must contain at least one lowercase letter, one uppercase letter and one digit';
+    }
+    return null;
+}
+
 function validateNewUser($email, $username, $password, $userQuery) {
     $errors = [];
-    $pattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/';
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Invalid email format';
@@ -10,11 +23,9 @@ function validateNewUser($email, $username, $password, $userQuery) {
     if (strlen($username) < 3 || strlen($username) > 40) {
         $errors['username'] = 'Username must be 3-40 characters';
     }
-    if ($password && (strlen($password) < 8 || strlen($password) > 255)) {
-        $errors['password'] = 'Password must be 8-255 characters long';
-    }
-    elseif (!preg_match($pattern, $password)) {
-        $errors['password'] = 'Password must contain at least one uppercase and one digit';
+    $passwordError = validatePassword($password);
+    if ($passwordError) {
+        $errors['password'] = $passwordError;
     }
     if ($userQuery->emailExists($email)) {
         $errors['email'] = 'Email already registered';

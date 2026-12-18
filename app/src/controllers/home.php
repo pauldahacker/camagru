@@ -4,7 +4,7 @@ $view = __DIR__ . '/../views/home.view.php';
 $title = 'Home';
 
 $postsPerPage = 5;
-$currentPage = (int) ($_GET['page'] ?? 1);
+$currentPage = (int) (getStr('page') ?: 1);
 
 if ($currentPage < 1) {
 	$currentPage = 1;

@@ -7,7 +7,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Chango&family=Vast+Shadow&family=Michroma&family=Slackey&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="/css/styles.css">
+        <link rel="stylesheet" href="/css/styles.css?v=<?= filemtime(__DIR__ . '/../../public/css/styles.css') ?>">
     </head>
     <body>
         <?php
